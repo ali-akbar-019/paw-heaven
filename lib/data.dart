@@ -59,6 +59,9 @@ class Store extends ChangeNotifier {
   final pets = List<Pet>.of(demoPets);
   final status = <String, String>{}, visits = <String, String>{};
   final hidden = <String>{};
+  final records = <Map<String, String>>[];
+  void addRecord(Map<String, String> r) { records.add(r); _commit(); }
+  void clearDue(Map<String, String> r) { r.remove('due'); _commit(); }
 
   Pet pet(String id) => pets.firstWhere((p) => p.id == id);
   String statusOf(String id) => status[id] ?? 'Submitted';
@@ -95,6 +98,7 @@ class Store extends ChangeNotifier {
     status.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('status') ?? '{}')));
     visits.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('visits') ?? '{}')));
     hidden.addAll(_prefs.getStringList('hidden') ?? []);
+    records.addAll([for (final r in jsonDecode(_prefs.getString('records') ?? '[]')) Map<String, String>.from(r)]);
     final stored = _prefs.getString('pets');
     if (stored != null) {
       pets..clear()..addAll([for (final j in jsonDecode(stored)) Pet.fromJson(j)]);
@@ -112,6 +116,7 @@ class Store extends ChangeNotifier {
     _prefs.setString('status', jsonEncode(status));
     _prefs.setString('visits', jsonEncode(visits));
     _prefs.setStringList('hidden', hidden.toList());
+    _prefs.setString('records', jsonEncode(records));
     _prefs.setString('pets', jsonEncode([for (final p in pets) p.toJson()]));
     if (_profile != null) {
       _prefs.setString('profile', jsonEncode(_profile));
@@ -128,7 +133,7 @@ class Store extends ChangeNotifier {
     _commit();
   }
   void signOut() { user = null; _commit(); }
-  void _clear() { saved.clear(); applied.clear(); status.clear(); visits.clear(); answers = null; _prefs.remove('answers'); }
+  void _clear() { saved.clear(); applied.clear(); status.clear(); visits.clear(); records.clear(); answers = null; _prefs.remove('answers'); }
   void deleteAccount() { _clear(); user = _profile = null; _commit(); }
   void finishOnboarding() { onboarded = true; _commit(); }
   void toggleSaved(String id) { if (!saved.remove(id)) saved.add(id); _commit(); }
