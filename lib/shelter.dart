@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'screens.dart';
+import 'messages.dart';
 
 class Shelter extends StatelessWidget {
   const Shelter({super.key});
@@ -19,9 +20,9 @@ class Shelter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
-        length: 2,
+        length: 3,
         child: Scaffold(
-          appBar: AppBar(title: const Text('Shelter (demo mode)'), bottom: const TabBar(tabs: [Tab(text: 'Applications'), Tab(text: 'Listings')])),
+          appBar: AppBar(title: const Text('Shelter (demo mode)'), bottom: const TabBar(tabs: [Tab(text: 'Applications'), Tab(text: 'Listings'), Tab(text: 'Messages')])),
           floatingActionButton: FloatingActionButton(onPressed: () => open(context, const PetForm()), tooltip: 'Add pet', child: const Icon(Icons.add)),
           body: ListenableBuilder(
             listenable: store,
@@ -57,6 +58,7 @@ class Shelter extends StatelessWidget {
                     trailing: Switch(value: !store.hidden.contains(p.id), onChanged: (_) => store.toggleHidden(p.id)),
                   ),
               ]),
+              ListView(children: threads(context, true)),
             ]),
           ),
         ),

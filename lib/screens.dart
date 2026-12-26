@@ -3,6 +3,7 @@ import 'data.dart';
 import 'main.dart';
 import 'account.dart';
 import 'filters.dart';
+import 'messages.dart';
 
 void open(BuildContext c, Widget w) => Navigator.push(c, MaterialPageRoute(builder: (_) => w));
 const title = TextStyle(fontFamily: 'serif', fontSize: 30, color: forest);
@@ -96,6 +97,7 @@ class _ShellState extends State<Shell> {
                 ]),
               ],
             ]),
+            page('Messages', threads(context, false)),
             const Profile(),
           ];
           return Scaffold(
@@ -104,6 +106,7 @@ class _ShellState extends State<Shell> {
               NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Discover'),
               NavigationDestination(icon: Icon(Icons.favorite_border), label: 'Saved'),
               NavigationDestination(icon: Icon(Icons.assignment_outlined), label: 'Applications'),
+              NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'Messages'),
               NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profile'),
             ]),
           );
@@ -147,6 +150,7 @@ class Details extends StatelessWidget {
               const SizedBox(height: 16),
               Text('Vaccinated: ${known(p.vaccinated)}\nGood with children: ${known(p.kids)}\nGood with pets: ${known(p.pets)}\nApartment suitable: ${known(p.flat)}'),
               const SizedBox(height: 16),
+              OutlinedButton(onPressed: () { if (signedIn(context)) open(context, Chat(p.id)); }, child: const Text('Ask about this pet')),
               if (m != null) Text('${m.score}% match (guidance only)\n${m.blockers.isEmpty ? 'No major concerns found.' : m.blockers.join('\n')}'),
             ]),
             bottomNavigationBar: SafeArea(

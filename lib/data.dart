@@ -58,7 +58,15 @@ class Store extends ChangeNotifier {
   Answers? answers;
   final pets = List<Pet>.of(demoPets);
   final status = <String, String>{}, visits = <String, String>{};
-  final hidden = <String>{};
+  final hidden = <String>{}, interests = <String>{};
+  final chats = <String, List<String>>{};
+  final reports = <Map<String, String>>[
+    {'kind': 'Lost pet', 'details': 'Brown cat with a blue collar (demo)', 'place': 'G-9, Islamabad', 'contact': 'Demo contact'},
+  ];
+  void send(String id, String m) { (chats[id] ??= []).add(m); _commit(); }
+  void addReport(Map<String, String> r) { reports.add(r); _commit(); }
+  void closeReport(Map<String, String> r) { r['closed'] = 'yes'; _commit(); }
+  void toggleInterest(String id) { if (!interests.remove(id)) interests.add(id); _commit(); }
   final records = <Map<String, String>>[];
   void addRecord(Map<String, String> r) { records.add(r); _commit(); }
   void clearDue(Map<String, String> r) { r.remove('due'); _commit(); }
@@ -98,6 +106,12 @@ class Store extends ChangeNotifier {
     status.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('status') ?? '{}')));
     visits.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('visits') ?? '{}')));
     hidden.addAll(_prefs.getStringList('hidden') ?? []);
+    interests.addAll(_prefs.getStringList('interests') ?? []);
+    (jsonDecode(_prefs.getString('chats') ?? '{}') as Map).forEach((k, v) => chats[k] = List<String>.from(v));
+    final rs = _prefs.getString('reports');
+    if (rs != null) {
+      reports..clear()..addAll([for (final r in jsonDecode(rs)) Map<String, String>.from(r)]);
+    }
     records.addAll([for (final r in jsonDecode(_prefs.getString('records') ?? '[]')) Map<String, String>.from(r)]);
     final stored = _prefs.getString('pets');
     if (stored != null) {
@@ -116,6 +130,9 @@ class Store extends ChangeNotifier {
     _prefs.setString('status', jsonEncode(status));
     _prefs.setString('visits', jsonEncode(visits));
     _prefs.setStringList('hidden', hidden.toList());
+    _prefs.setStringList('interests', interests.toList());
+    _prefs.setString('chats', jsonEncode(chats));
+    _prefs.setString('reports', jsonEncode(reports));
     _prefs.setString('records', jsonEncode(records));
     _prefs.setString('pets', jsonEncode([for (final p in pets) p.toJson()]));
     if (_profile != null) {
@@ -133,7 +150,7 @@ class Store extends ChangeNotifier {
     _commit();
   }
   void signOut() { user = null; _commit(); }
-  void _clear() { saved.clear(); applied.clear(); status.clear(); visits.clear(); records.clear(); answers = null; _prefs.remove('answers'); }
+  void _clear() { saved.clear(); applied.clear(); status.clear(); visits.clear(); records.clear(); chats.clear(); interests.clear(); reports.clear(); answers = null; _prefs.remove('answers'); }
   void deleteAccount() { _clear(); user = _profile = null; _commit(); }
   void finishOnboarding() { onboarded = true; _commit(); }
   void toggleSaved(String id) { if (!saved.remove(id)) saved.add(id); _commit(); }
