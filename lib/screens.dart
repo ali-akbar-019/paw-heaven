@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'main.dart';
+import 'account.dart';
+import 'filters.dart';
 
 void open(BuildContext c, Widget w) => Navigator.push(c, MaterialPageRoute(builder: (_) => w));
 const title = TextStyle(fontFamily: 'serif', fontSize: 30, color: forest);
@@ -44,6 +46,7 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   int tab = 0;
   String query = '', species = 'All';
+  final filters = Filters();
 
   Widget page(String heading, List<Widget> children) =>
       ListView(padding: const EdgeInsets.all(22), children: [Text(heading, style: title), const SizedBox(height: 16), ...children]);
@@ -53,7 +56,7 @@ class _ShellState extends State<Shell> {
         listenable: store,
         builder: (context, _) {
           final found = demoPets.where((p) =>
-              (species == 'All' || p.species == species) &&
+              (species == 'All' || p.species == species) && filters.allows(p) &&
               '${p.name} ${p.breed} ${p.city}'.toLowerCase().contains(query.toLowerCase())).toList();
           final a = store.answers;
           if (a != null) found.sort((x, y) {
@@ -71,11 +74,18 @@ class _ShellState extends State<Shell> {
                 for (final s in ['All', 'Dog', 'Cat', 'Rabbit', 'Bird'])
                   ChoiceChip(label: Text(s), selected: species == s, onSelected: (_) => setState(() => species = s)),
               ]),
+              OutlinedButton.icon(
+                onPressed: () => showFilters(context, filters, () => setState(() {})),
+                icon: const Icon(Icons.tune),
+                label: Text('Filters (${filters.on.length})'),
+              ),
               OutlinedButton(onPressed: () => open(context, const Quiz()), child: Text(a == null ? 'Find my match' : 'Edit match answers')),
               if (found.isEmpty) const Padding(padding: EdgeInsets.all(32), child: Text('No pets found. Try another search.')),
               for (final p in found) PetTile(p),
             ]),
-            page('Saved', [if (saved.isEmpty) const Text('Tap the heart on a pet to save it.'), for (final p in saved) PetTile(p)]),
+            page('Saved', [if (saved.isEmpty) const Text('Tap the heart on a pet to save it.'), if (saved.length > 1)
+              OutlinedButton(onPressed: () => open(context, Compare(saved.take(3).toList())), child: const Text('Compare first 3 saved')),
+              for (final p in saved) PetTile(p)]),
             page('My applications', [
               if (applications.isEmpty) const Text('No applications yet.'),
               for (final p in applications) ...[
@@ -86,6 +96,7 @@ class _ShellState extends State<Shell> {
                 ]),
               ],
             ]),
+            const Profile(),
           ];
           return Scaffold(
             body: SafeArea(child: pages[tab]),
@@ -93,6 +104,7 @@ class _ShellState extends State<Shell> {
               NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Discover'),
               NavigationDestination(icon: Icon(Icons.favorite_border), label: 'Saved'),
               NavigationDestination(icon: Icon(Icons.assignment_outlined), label: 'Applications'),
+              NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profile'),
             ]),
           );
         },
@@ -110,7 +122,7 @@ class PetTile extends StatelessWidget {
         leading: const CircleAvatar(backgroundColor: sand, child: Icon(Icons.pets, color: forest)),
         title: Text('${p.name} · ${p.age}'),
         subtitle: Text('${p.breed}, ${p.city}${m == null ? '' : '\n${m.score}% match${m.blockers.isEmpty ? '' : ' · check concerns'}'}'),
-        trailing: IconButton(tooltip: 'Save', icon: Icon(store.saved.contains(p.id) ? Icons.favorite : Icons.favorite_border), onPressed: () => store.toggleSaved(p.id)),
+        trailing: IconButton(tooltip: 'Save', icon: Icon(store.saved.contains(p.id) ? Icons.favorite : Icons.favorite_border), onPressed: () { if (signedIn(context)) store.toggleSaved(p.id); }),
         onTap: () => open(context, Details(p)),
       ),
     );
@@ -140,7 +152,7 @@ class Details extends StatelessWidget {
             bottomNavigationBar: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: FilledButton(onPressed: done ? null : () => open(context, Apply(p)), child: Text(done ? 'Already applied' : 'Apply to adopt')),
+                child: FilledButton(onPressed: done ? null : () { if (signedIn(context)) open(context, Apply(p)); }, child: Text(done ? 'Already applied' : 'Apply to adopt')),
               ),
             ),
           );

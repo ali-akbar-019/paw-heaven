@@ -54,6 +54,7 @@ class Store extends ChangeNotifier {
   final applied = <String, String>{}; // pet id -> applicant's reason
   Answers? answers;
   bool onboarded = false;
+  Map<String, String>? user, _profile;
 
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
@@ -62,6 +63,9 @@ class Store extends ChangeNotifier {
     final a = _prefs.getString('answers');
     if (a != null) answers = Answers.fromJson(jsonDecode(a));
     onboarded = _prefs.getBool('onboarded') ?? false;
+    final u = _prefs.getString('profile');
+    if (u != null) _profile = Map<String, String>.from(jsonDecode(u));
+    if (_prefs.getBool('signedIn') ?? false) user = _profile;
   }
 
   void _commit() {
@@ -69,9 +73,23 @@ class Store extends ChangeNotifier {
     _prefs.setString('applied', jsonEncode(applied));
     if (answers != null) _prefs.setString('answers', jsonEncode(answers!.toJson()));
     _prefs.setBool('onboarded', onboarded);
+    if (_profile != null) {
+      _prefs.setString('profile', jsonEncode(_profile));
+    } else {
+      _prefs.remove('profile');
+    }
+    _prefs.setBool('signedIn', user != null);
     notifyListeners();
   }
 
+  void signIn(Map<String, String> u) {
+    if (user == null && _profile != null && _profile!['email'] != u['email']) _clear();
+    user = _profile = Map.of(u);
+    _commit();
+  }
+  void signOut() { user = null; _commit(); }
+  void _clear() { saved.clear(); applied.clear(); answers = null; _prefs.remove('answers'); }
+  void deleteAccount() { _clear(); user = _profile = null; _commit(); }
   void finishOnboarding() { onboarded = true; _commit(); }
   void toggleSaved(String id) { if (!saved.remove(id)) saved.add(id); _commit(); }
   void apply(String id, String reason) { applied.putIfAbsent(id, () => reason); _commit(); }
