@@ -55,7 +55,7 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: store,
         builder: (context, _) {
-          final found = demoPets.where((p) =>
+          final found = store.pets.where((p) => store.available(p) &&
               (species == 'All' || p.species == species) && filters.allows(p) &&
               '${p.name} ${p.breed} ${p.city}'.toLowerCase().contains(query.toLowerCase())).toList();
           final a = store.answers;
@@ -64,8 +64,8 @@ class _ShellState extends State<Shell> {
             final b = mx.blockers.length.compareTo(my.blockers.length);
             return b != 0 ? b : my.score.compareTo(mx.score);
           });
-          final saved = demoPets.where((p) => store.saved.contains(p.id)).toList();
-          final applications = demoPets.where((p) => store.applied.containsKey(p.id)).toList();
+          final saved = store.pets.where((p) => store.saved.contains(p.id)).toList();
+          final applications = store.pets.where((p) => store.applied.containsKey(p.id)).toList();
           final pages = [
             page('A home for every paw.', [
               const Text('Demo listings. These are not real animals.'),
@@ -91,8 +91,8 @@ class _ShellState extends State<Shell> {
               for (final p in applications) ...[
                 PetTile(p),
                 Row(children: [
-                  const Expanded(child: Text('Saved on this phone. Not sent to a shelter.')),
-                  TextButton(onPressed: () => store.withdraw(p.id), child: const Text('Withdraw')),
+                  Expanded(child: Text('${store.statusOf(p.id)}${store.visits[p.id] == null ? '' : ' · Visit ${store.visits[p.id]}'}')),
+                  if (!store.closed(p.id)) TextButton(onPressed: () => store.withdraw(p.id), child: const Text('Withdraw')),
                 ]),
               ],
             ]),
@@ -152,7 +152,7 @@ class Details extends StatelessWidget {
             bottomNavigationBar: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: FilledButton(onPressed: done ? null : () { if (signedIn(context)) open(context, Apply(p)); }, child: Text(done ? 'Already applied' : 'Apply to adopt')),
+                child: FilledButton(onPressed: done || !store.available(p) ? null : () { if (signedIn(context)) open(context, Apply(p)); }, child: Text(done ? 'Already applied' : store.available(p) ? 'Apply to adopt' : 'Not available')),
               ),
             ),
           );

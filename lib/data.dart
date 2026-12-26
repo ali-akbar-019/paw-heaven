@@ -9,6 +9,9 @@ class Pet {
   final int energy; // 0 calm, 1 moderate, 2 active
   final bool? kids, pets, vaccinated; // null = not known
   final bool flat;
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'species': species, 'breed': breed, 'age': age, 'size': size, 'city': city, 'energy': energy, 'kids': kids, 'pets': pets, 'flat': flat, 'vaccinated': vaccinated, 'story': story};
+  static Pet fromJson(Map<String, dynamic> j) => Pet(j['id'], j['name'], j['species'], j['breed'], j['age'], j['size'], j['city'], j['energy'],
+      kids: j['kids'], pets: j['pets'], flat: j['flat'], vaccinated: j['vaccinated'], story: j['story']);
 }
 
 const demoPets = [
@@ -53,6 +56,32 @@ class Store extends ChangeNotifier {
   final saved = <String>{};
   final applied = <String, String>{}; // pet id -> applicant's reason
   Answers? answers;
+  final pets = List<Pet>.of(demoPets);
+  final status = <String, String>{}, visits = <String, String>{};
+  final hidden = <String>{};
+
+  Pet pet(String id) => pets.firstWhere((p) => p.id == id);
+  String statusOf(String id) => status[id] ?? 'Submitted';
+  bool closed(String id) => const ['Rejected', 'Completed'].contains(statusOf(id));
+  bool available(Pet p) => !hidden.contains(p.id) && status[p.id] != 'Completed';
+  String? nextStatus(String id) => const {'Submitted': 'Under review', 'Under review': 'Shortlisted', 'Shortlisted': 'Approved', 'Approved': 'Completed'}[statusOf(id)];
+  void setStatus(String id, String v) {
+    status[id] = v;
+    if (closed(id)) visits.remove(id);
+    _commit();
+  }
+  bool book(String id, String slot) {
+    if (visits.entries.any((e) => e.key != id && e.value == slot)) return false;
+    visits[id] = slot;
+    _commit();
+    return true;
+  }
+  void toggleHidden(String id) { if (!hidden.remove(id)) hidden.add(id); _commit(); }
+  void savePet(Pet p) {
+    final i = pets.indexWhere((x) => x.id == p.id);
+    i < 0 ? pets.add(p) : pets[i] = p;
+    _commit();
+  }
   bool onboarded = false;
   Map<String, String>? user, _profile;
 
@@ -63,6 +92,13 @@ class Store extends ChangeNotifier {
     final a = _prefs.getString('answers');
     if (a != null) answers = Answers.fromJson(jsonDecode(a));
     onboarded = _prefs.getBool('onboarded') ?? false;
+    status.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('status') ?? '{}')));
+    visits.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('visits') ?? '{}')));
+    hidden.addAll(_prefs.getStringList('hidden') ?? []);
+    final stored = _prefs.getString('pets');
+    if (stored != null) {
+      pets..clear()..addAll([for (final j in jsonDecode(stored)) Pet.fromJson(j)]);
+    }
     final u = _prefs.getString('profile');
     if (u != null) _profile = Map<String, String>.from(jsonDecode(u));
     if (_prefs.getBool('signedIn') ?? false) user = _profile;
@@ -73,6 +109,10 @@ class Store extends ChangeNotifier {
     _prefs.setString('applied', jsonEncode(applied));
     if (answers != null) _prefs.setString('answers', jsonEncode(answers!.toJson()));
     _prefs.setBool('onboarded', onboarded);
+    _prefs.setString('status', jsonEncode(status));
+    _prefs.setString('visits', jsonEncode(visits));
+    _prefs.setStringList('hidden', hidden.toList());
+    _prefs.setString('pets', jsonEncode([for (final p in pets) p.toJson()]));
     if (_profile != null) {
       _prefs.setString('profile', jsonEncode(_profile));
     } else {
@@ -88,12 +128,12 @@ class Store extends ChangeNotifier {
     _commit();
   }
   void signOut() { user = null; _commit(); }
-  void _clear() { saved.clear(); applied.clear(); answers = null; _prefs.remove('answers'); }
+  void _clear() { saved.clear(); applied.clear(); status.clear(); visits.clear(); answers = null; _prefs.remove('answers'); }
   void deleteAccount() { _clear(); user = _profile = null; _commit(); }
   void finishOnboarding() { onboarded = true; _commit(); }
   void toggleSaved(String id) { if (!saved.remove(id)) saved.add(id); _commit(); }
   void apply(String id, String reason) { applied.putIfAbsent(id, () => reason); _commit(); }
-  void withdraw(String id) { applied.remove(id); _commit(); }
+  void withdraw(String id) { applied.remove(id); status.remove(id); visits.remove(id); _commit(); }
   void setAnswers(Answers a) { answers = a; _commit(); }
 }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'screens.dart';
+import 'shelter.dart';
 
 /// Returns true if signed in, otherwise opens sign-in.
 bool signedIn(BuildContext c) {
@@ -62,6 +63,7 @@ class Profile extends StatelessWidget {
     final u = store.user;
     return ListView(padding: const EdgeInsets.all(22), children: [
       const Text('Profile', style: title),
+      OutlinedButton(onPressed: () => open(context, const Shelter()), child: const Text('Open shelter demo mode')),
       if (u == null) ...[
         const Text('You are browsing as a guest.'),
         FilledButton(onPressed: () => open(context, const SignIn()), child: const Text('Create profile')),
