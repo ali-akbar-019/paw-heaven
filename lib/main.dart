@@ -53,12 +53,12 @@ class _SplashState extends State<Splash> {
   Widget build(BuildContext context) {
     if (!done) {
       return Scaffold(
-        backgroundColor: forest,
+        backgroundColor: ivory,
         body: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.pets, size: 88, color: sand),
+            Image.asset('assets/images/logo.png', width: 180),
             const SizedBox(height: 16),
-            Text('PawHaven', style: GoogleFonts.dmSerifDisplay(fontSize: 40, color: ivory)),
+            Text('PawHaven', style: GoogleFonts.dmSerifDisplay(fontSize: 40, color: forest)),
           ]),
         ),
       );

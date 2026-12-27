@@ -26,7 +26,7 @@ class _OnboardingState extends State<Onboarding> {
             padding: const EdgeInsets.all(24),
             child: Column(children: [
               const Spacer(),
-              const Icon(Icons.pets, size: 120, color: terracotta),
+              Flexible(flex: 6, child: Image.asset('assets/images/onboard_${i + 1}.png')),
               const SizedBox(height: 32),
               Text(tr(slides[i]), style: title, textAlign: TextAlign.center),
               const Spacer(),
@@ -83,14 +83,14 @@ class _ShellState extends State<Shell> {
                 label: Text('Filters (${filters.on.length})'),
               ),
               OutlinedButton(onPressed: () => open(context, const Quiz()), child: Text(a == null ? 'Find my match' : 'Edit match answers')),
-              if (found.isEmpty) const Padding(padding: EdgeInsets.all(32), child: Text('No pets found. Try another search.')),
+              if (found.isEmpty) const EmptyArt('No pets found. Try another search.'),
               for (final p in found) PetTile(p),
             ]),
-            page('Saved', [if (saved.isEmpty) const Text('Tap the heart on a pet to save it.'), if (saved.length > 1)
+            page('Saved', [if (saved.isEmpty) const EmptyArt('Tap the heart on a pet to save it.'), if (saved.length > 1)
               OutlinedButton(onPressed: () => open(context, Compare(saved.take(3).toList())), child: const Text('Compare first 3 saved')),
               for (final p in saved) PetTile(p)]),
             page('My applications', [
-              if (applications.isEmpty) const Text('No applications yet.'),
+              if (applications.isEmpty) const EmptyArt('No applications yet.'),
               for (final p in applications) ...[
                 PetTile(p),
                 Row(children: [
@@ -228,4 +228,14 @@ class _QuizState extends State<Quiz> {
           FilledButton(onPressed: () { store.setAnswers(a); Navigator.pop(context); }, child: const Text('Show matches')),
         ]),
       );
+}
+
+class EmptyArt extends StatelessWidget {
+  const EmptyArt(this.message, {super.key});
+  final String message;
+  @override
+  Widget build(BuildContext context) => Column(children: [
+        Image.asset('assets/images/empty.png', height: 220),
+        Text(message, textAlign: TextAlign.center),
+      ]);
 }
