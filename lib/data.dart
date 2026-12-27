@@ -20,6 +20,10 @@ const demoPets = [
   Pet('3', 'Simba', 'Cat', 'Persian mix', 'Senior', 'Medium', 'Lahore', 0, kids: false, pets: false, story: 'Prefers a quiet home and slow afternoons.'),
   Pet('4', 'Coco', 'Rabbit', 'Lop', 'Young', 'Small', 'Islamabad', 1, pets: false, vaccinated: false, story: 'Shy at first, then very social.'),
   Pet('5', 'Laila', 'Dog', 'Mixed breed', 'Baby', 'Medium', 'Karachi', 2, kids: true, pets: true, story: 'A playful puppy who needs training.'),
+  Pet('7', 'Noor', 'Cat', 'Domestic shorthair', 'Adult', 'Medium', 'Islamabad', 0, kids: true, pets: true, vaccinated: true, story: 'A relaxed lap cat who likes company.'),
+  Pet('8', 'Rocky', 'Dog', 'Mixed breed', 'Senior', 'Medium', 'Rawalpindi', 0, kids: true, vaccinated: true, story: 'Steady, gentle and happy with short walks.'),
+  Pet('9', 'Pari', 'Rabbit', 'Mixed breed', 'Baby', 'Small', 'Lahore', 1, story: 'Small, watchful and fond of leafy greens.'),
+  Pet('10', 'Tiger', 'Cat', 'Tabby', 'Young', 'Medium', 'Karachi', 2, pets: true, vaccinated: true, story: 'Climbs everything and naps afterwards.'),
   Pet('6', 'Kiwi', 'Bird', 'Budgie', 'Adult', 'Small', 'Lahore', 1, kids: true, story: 'Chatty in the mornings.'),
 ];
 
