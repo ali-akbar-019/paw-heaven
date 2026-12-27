@@ -1,0 +1,1793 @@
+{
+  "product": {
+    "name": "PawHaven",
+    "tagline": "A home for every paw.",
+    "type": "Pet adoption and animal welfare ecosystem",
+    "vision": "Connect rescued animals with responsible adopters and support the relationship before, during, and after adoption.",
+    "principles": [
+      "Responsible animal placement over maximizing applications",
+      "Trust, transparency, privacy, and animal welfare",
+      "Real animal information and genuine photographs",
+      "Accessible, emotionally engaging, and easy-to-use experiences",
+      "Useful post-adoption support"
+    ],
+    "target_platforms": [
+      "Android",
+      "iOS",
+      "Responsive web admin dashboard"
+    ],
+    "market_context": {
+      "initial_region": "Pakistan",
+      "currency": "PKR",
+      "phone_country_code": "+92",
+      "localization": [
+        "English",
+        "Urdu"
+      ],
+      "location_discovery": "City- and distance-based discovery",
+      "communication": "In-app messaging; optional WhatsApp contact"
+    }
+  },
+  "user_roles": {
+    "adopter": {
+      "description": "A person browsing, applying for, and caring for adopted animals.",
+      "permissions": [
+        "Browse public pet listings as a guest",
+        "Register and manage personal profile",
+        "Save pets and searches",
+        "Complete lifestyle matching questionnaire",
+        "Message shelters",
+        "Submit and track adoption applications",
+        "Book, reschedule, and cancel appointments",
+        "Manage adopted pets and health records",
+        "Create permitted lost/found reports",
+        "Apply for fostering and volunteering",
+        "Manage notification and privacy preferences"
+      ]
+    },
+    "shelter_rescue": {
+      "description": "A verified animal shelter, rescue organization, or approved rehoming partner.",
+      "permissions": [
+        "Register organization and submit verification documents",
+        "Manage organization profile and staff access",
+        "Create, edit, archive, and update pet listings",
+        "Upload genuine pet photographs, videos, and records",
+        "Set animal-specific adoption requirements and fees",
+        "Review applications and request more information",
+        "Message applicants",
+        "Manage appointments and meet-and-greets",
+        "Complete adoption records",
+        "Manage foster caregivers and placements",
+        "View organization-level activity metrics"
+      ]
+    },
+    "foster_caregiver": {
+      "description": "An approved person temporarily caring for an animal on behalf of a shelter or rescue.",
+      "permissions": [
+        "View assigned animal and care instructions",
+        "Submit animal photographs and progress updates",
+        "Record approved care and health observations",
+        "Request assistance or veterinary support",
+        "Communicate with assigning organization",
+        "View placement dates and responsibilities"
+      ]
+    },
+    "administrator": {
+      "description": "A platform moderator responsible for safety, verification, and governance.",
+      "permissions": [
+        "Review and verify shelters",
+        "Manage users and account restrictions",
+        "Moderate pet listings and community content",
+        "Review reports and suspected scams",
+        "Manage categories and platform settings",
+        "Review audit logs",
+        "View platform analytics",
+        "Manage announcements and educational content"
+      ]
+    }
+  },
+  "brand_and_design": {
+    "brand_name": "PawHaven",
+    "tagline": "A home for every paw.",
+    "visual_direction": "Premium editorial animal-welfare identity combining real animal photography with a consistent custom hand-drawn illustration family.",
+    "palette": {
+      "forest_green": "#354B3B",
+      "sage": "#8A9B79",
+      "sand": "#D6B99B",
+      "ivory": "#F4F0E8",
+      "terracotta": "#C77C61",
+      "charcoal": "#292D29",
+      "white": "#FFFFFF"
+    },
+    "typography": {
+      "headings": "DM Serif Display",
+      "body": "DM Sans",
+      "buttons_and_labels": "DM Sans Medium"
+    },
+    "design_rules": {
+      "screen_horizontal_padding_px": "22-24",
+      "main_card_radius_px": "16-20",
+      "small_control_radius_px": "10-12",
+      "feature_card_radius_px": "24",
+      "button_height_px": "52-56",
+      "input_height_px": "54-58",
+      "section_spacing_px": "26-32",
+      "grid_spacing_px": "12-16",
+      "icon_size_px": "20-24",
+      "main_heading_size_px": "28-34",
+      "body_text_size_px": "14-16",
+      "shape_language": "Geometric rounded rectangles used selectively; avoid making every component pill-shaped.",
+      "photography": [
+        "Natural daylight",
+        "Eye-level animal portraits",
+        "Uncluttered backgrounds",
+        "Natural fur colors",
+        "Sharp eyes and facial details",
+        "No artificial yellow tint or heavy filters",
+        "Consistent photographic quality"
+      ],
+      "avoid": [
+        "Generic purple-to-blue gradients",
+        "Random paw-print backgrounds",
+        "Generic AI-looking icons",
+        "Emoji used as application icons",
+        "Excessive rounded cards",
+        "Unrelated illustration styles",
+        "Unnecessary decorative clutter",
+        "Fake success states or nonfunctional buttons"
+      ]
+    },
+    "custom_icon_family": [
+      "PawHaven brand mark",
+      "Dog outline",
+      "Cat outline",
+      "Rabbit outline",
+      "Bird outline",
+      "Pet medical cross",
+      "Adoption home",
+      "Pet food bowl",
+      "Pet carrier",
+      "Pet collar",
+      "Rescue hands",
+      "Heart and paw",
+      "Shelter building",
+      "Veterinary stethoscope",
+      "Lost-pet location pin",
+      "Foster home",
+      "Adoption certificate"
+    ],
+    "icon_style": {
+      "format": "SVG preferred",
+      "style": "Hand-drawn vector artwork with organic curves and consistent stroke width",
+      "colors": [
+        "Forest green",
+        "Sage",
+        "Terracotta"
+      ],
+      "background": "Transparent where appropriate"
+    },
+    "illustration_inventory": [
+      "Brand mascot with dog and cat",
+      "Welcome illustration",
+      "Empty pet discovery",
+      "No search results",
+      "No favorites",
+      "Application submitted",
+      "Adoption successful",
+      "Empty messages",
+      "Empty notifications",
+      "Lost pet report",
+      "Rescue request",
+      "No internet connection",
+      "Empty pet-care dashboard",
+      "Medical reminder",
+      "Community success story",
+      "Error illustration"
+    ]
+  },
+  "modules": {
+    "authentication_and_onboarding": {
+      "features": [
+        "Splash screen",
+        "Three-slide onboarding",
+        "Email and password registration",
+        "Login",
+        "Google sign-in",
+        "Forgot password",
+        "Email verification",
+        "Phone verification",
+        "Profile photo",
+        "Name, email, phone, and city",
+        "Location permission with manual city selection",
+        "Terms and privacy acceptance",
+        "Role selection",
+        "Guest browsing",
+        "Account deletion",
+        "Logout"
+      ],
+      "registration_fields": [
+        "Full name",
+        "Email",
+        "Password",
+        "Phone number",
+        "City",
+        "Profile photograph (optional)"
+      ],
+      "rules": [
+        "Do not force registration just to browse public pet listings.",
+        "Require authentication for saving, messaging, applying, and other account-specific actions.",
+        "Explain why permissions are requested.",
+        "Validate email, password, and Pakistani phone-number formats."
+      ]
+    },
+    "pet_discovery": {
+      "animal_categories": [
+        "Dogs",
+        "Cats",
+        "Rabbits",
+        "Birds",
+        "Other small animals"
+      ],
+      "search_fields": [
+        "Pet name",
+        "Breed",
+        "City or area",
+        "Shelter",
+        "Animal characteristics"
+      ],
+      "filters": {
+        "species": [
+          "Dog",
+          "Cat",
+          "Rabbit",
+          "Bird",
+          "Other"
+        ],
+        "gender": [
+          "Male",
+          "Female",
+          "Unknown"
+        ],
+        "age": [
+          "Baby",
+          "Young",
+          "Adult",
+          "Senior"
+        ],
+        "size": [
+          "Small",
+          "Medium",
+          "Large",
+          "Extra large"
+        ],
+        "distance_km": [
+          5,
+          10,
+          25,
+          50,
+          100
+        ],
+        "breed": "Specific breed or mixed",
+        "health": [
+          "Vaccinated",
+          "Neutered",
+          "Special needs"
+        ],
+        "personality": [
+          "Friendly",
+          "Playful",
+          "Calm",
+          "Shy",
+          "Energetic",
+          "Independent",
+          "Affectionate",
+          "Social"
+        ],
+        "household_compatibility": [
+          "Kid-friendly",
+          "Dog-friendly",
+          "Cat-friendly",
+          "Apartment suitable"
+        ],
+        "training": [
+          "Trained",
+          "Partially trained",
+          "Untrained"
+        ],
+        "availability": [
+          "Available",
+          "Pending",
+          "Recently listed"
+        ],
+        "listing_type": [
+          "Shelter",
+          "Rescue",
+          "Foster",
+          "Rehoming"
+        ]
+      },
+      "sorting": [
+        "Newest",
+        "Nearest",
+        "Age",
+        "Recommended match"
+      ],
+      "additional_features": [
+        "Recently viewed pets",
+        "Saved searches",
+        "New-pet alerts",
+        "Clear all filters",
+        "Active-filter count",
+        "Pull to refresh",
+        "Lazy loading or pagination",
+        "Empty search state"
+      ]
+    },
+    "intelligent_matching": {
+      "purpose": "Recommend animals whose documented needs and characteristics fit an adopter's lifestyle.",
+      "questionnaire": [
+        "Preferred animal type",
+        "Apartment or house",
+        "Outdoor space availability",
+        "Hours away from home",
+        "Previous pet ownership",
+        "Children in household",
+        "Other animals in household",
+        "Activity level",
+        "Daily time available for the pet",
+        "Preferred animal size",
+        "Preferred age group",
+        "Ability to care for special-needs animals",
+        "Approximate monthly pet-care budget",
+        "Household agreement to adoption",
+        "Readiness for long-term veterinary and care expenses"
+      ],
+      "weighted_scoring": {
+        "home_suitability": 20,
+        "activity_compatibility": 20,
+        "time_availability": 15,
+        "household_compatibility": 15,
+        "animal_experience": 10,
+        "size_preference": 10,
+        "age_preference": 5,
+        "budget_compatibility": 5,
+        "total": 100
+      },
+      "result_contents": [
+        "Compatibility percentage",
+        "Reasons for compatibility",
+        "Potential challenges",
+        "Relevant animal requirements",
+        "View pet action",
+        "Save pet action"
+      ],
+      "rules": [
+        "Use actual pet and adopter attributes; never generate random scores.",
+        "Implement hard compatibility constraints separately from weighted scoring.",
+        "A hard incompatibility must not be hidden by a high weighted score.",
+        "Explain the reasons behind every recommendation.",
+        "A score is guidance, not an adoption approval or guarantee.",
+        "Allow users to edit answers and recalculate matches."
+      ]
+    },
+    "pet_profiles": {
+      "identity_fields": [
+        "Name",
+        "Photographs",
+        "Photo gallery",
+        "Videos",
+        "Species",
+        "Breed",
+        "Age or estimated age",
+        "Gender",
+        "Size",
+        "Weight if known",
+        "Color",
+        "Location",
+        "Rescue or shelter name",
+        "Date rescued",
+        "Date listed",
+        "Adoption fee or free adoption",
+        "Availability status"
+      ],
+      "personality_attributes": [
+        "Friendly",
+        "Playful",
+        "Calm",
+        "Energetic",
+        "Independent",
+        "Affectionate",
+        "Shy",
+        "Social",
+        "Protective if assessed"
+      ],
+      "compatibility_attributes": [
+        "Good with children",
+        "Good with dogs",
+        "Good with cats",
+        "Apartment suitability",
+        "First-time-owner suitability",
+        "Comfortable alone",
+        "Indoor/outdoor requirements"
+      ],
+      "health_information": [
+        "Vaccination status",
+        "Deworming status",
+        "Spay/neuter status",
+        "Microchip status",
+        "Known medical conditions",
+        "Allergies",
+        "Disabilities or special needs",
+        "Current medication",
+        "Medical documents where available",
+        "Last veterinary examination",
+        "Next medical follow-up"
+      ],
+      "interactions": [
+        "Favorite",
+        "Share",
+        "Compare",
+        "Ask a question",
+        "Message shelter",
+        "Apply to adopt",
+        "Schedule a visit",
+        "Report listing",
+        "View shelter"
+      ],
+      "profile_sections": [
+        "Pet identity",
+        "A little about me",
+        "Personality",
+        "Compatibility",
+        "Health passport",
+        "Good to know",
+        "Shelter information"
+      ],
+      "data_quality_rules": [
+        "Distinguish confirmed, unconfirmed, and unknown information.",
+        "Never imply an animal is healthy solely because medical information is absent.",
+        "Use genuine photographs for real adoption listings.",
+        "Clearly label generated photographs as demonstration content."
+      ]
+    },
+    "adoption_management": {
+      "application_steps": [
+        "Personal information",
+        "Address and home environment",
+        "Household members",
+        "Existing pets",
+        "Previous pet ownership",
+        "Daily schedule",
+        "Financial readiness",
+        "Veterinary care arrangements",
+        "Reason for adoption",
+        "Responsible ownership agreement",
+        "Supporting documents if required",
+        "Final review and submission"
+      ],
+      "application_statuses": [
+        "Draft",
+        "Submitted",
+        "Under review",
+        "Additional information requested",
+        "Shortlisted",
+        "Meet-and-greet scheduled",
+        "Home assessment pending",
+        "Approved",
+        "Rejected",
+        "Withdrawn",
+        "Completed"
+      ],
+      "application_actions": [
+        "Save draft",
+        "Submit",
+        "View status history",
+        "Respond to information requests",
+        "Withdraw application",
+        "View shelter messages",
+        "View next steps"
+      ],
+      "appointments": [
+        "Select date",
+        "Select available time slot",
+        "Shelter visit or virtual meeting",
+        "Add a message",
+        "Confirmation",
+        "Reschedule",
+        "Cancel",
+        "Reminder",
+        "Appointment history"
+      ],
+      "adoption_completion": [
+        "Digital adoption agreement",
+        "Adopter confirmation",
+        "Shelter confirmation",
+        "Medical record handover",
+        "Adoption date",
+        "Pet ownership record",
+        "Post-adoption checklist"
+      ],
+      "workflow_rules": [
+        "Prevent accidental duplicate applications for the same pet and adopter.",
+        "Disable new applications when a pet is unavailable.",
+        "Use backend-confirmed status transitions.",
+        "Keep a timestamped status history.",
+        "Do not claim adoption completion until required parties and backend workflow confirm it.",
+        "Record reasons for rejection or additional information requests where appropriate."
+      ]
+    },
+    "messaging_and_notifications": {
+      "messaging_features": [
+        "Real-time chat",
+        "Text messages",
+        "Image attachments",
+        "Pet profile sharing",
+        "Appointment-related messages",
+        "Application-related messages",
+        "Read receipts",
+        "Typing indicators",
+        "Message timestamps",
+        "Report and block",
+        "Verified shelter identification"
+      ],
+      "notification_categories": [
+        "New matching pets",
+        "Favorite pet availability changes",
+        "Application status updates",
+        "New shelter messages",
+        "Appointment confirmations",
+        "Appointment reminders",
+        "Adoption approval",
+        "Vaccination and medical reminders",
+        "Shelter announcements"
+      ],
+      "controls": [
+        "Individual category preferences",
+        "Mark all as read",
+        "Deep links to relevant screens",
+        "Retry failed delivery without duplicate notifications"
+      ]
+    },
+    "post_adoption_care": {
+      "pet_dashboard": [
+        "Adopted pet profiles",
+        "Pet name and photograph",
+        "Adoption date",
+        "Medical history",
+        "Vaccination records",
+        "Deworming records",
+        "Medication schedules",
+        "Veterinary appointments",
+        "Weight tracking",
+        "Health notes",
+        "Important documents"
+      ],
+      "reminders": [
+        "Vaccination due",
+        "Deworming due",
+        "Medication time",
+        "Veterinary checkup",
+        "Grooming",
+        "Bathing",
+        "Feeding schedule",
+        "Flea and tick prevention"
+      ],
+      "educational_resources": [
+        "New-pet adjustment guide",
+        "First-week checklist",
+        "Feeding guidance",
+        "Basic training",
+        "Toilet training",
+        "Socialization",
+        "Grooming",
+        "Emergency warning signs",
+        "Responsible ownership"
+      ],
+      "pet_journey_milestones": [
+        "Rescue day",
+        "First listing",
+        "First meeting",
+        "Adoption approval",
+        "First day at home",
+        "First vaccination",
+        "First birthday with family",
+        "Custom memories"
+      ],
+      "record_rules": [
+        "Distinguish uploaded documents from manually entered information.",
+        "Clearly identify veterinary-verified records.",
+        "Do not present reminders as medical diagnosis.",
+        "Allow compassionate record closure when a pet passes away."
+      ]
+    },
+    "community_and_welfare": {
+      "features": [
+        "Lost pet reports",
+        "Found pet reports",
+        "Rescue requests",
+        "Stray animal sightings",
+        "Animal welfare announcements",
+        "Adoption success stories",
+        "Volunteer opportunities",
+        "Foster opportunities",
+        "Donation campaigns",
+        "Shelter fundraising",
+        "Responsible rehoming"
+      ],
+      "lost_found_report_fields": [
+        "Animal photograph",
+        "Description",
+        "Last-seen or found location",
+        "Date and approximate time",
+        "Contact method",
+        "Map location",
+        "Status including reunited",
+        "Report details"
+      ],
+      "rescue_request_fields": [
+        "Photographs",
+        "Location",
+        "Animal condition",
+        "Urgency",
+        "Description",
+        "Contact details"
+      ],
+      "safety_rules": [
+        "Do not expose private rescuer addresses publicly.",
+        "Do not automatically publish sensitive animal locations.",
+        "Moderate reports and prevent harassment, scams, and false rescue claims.",
+        "State that submitting a rescue request does not guarantee immediate rescue.",
+        "Provide emergency guidance without claiming to diagnose an animal."
+      ]
+    },
+    "shelter_management": {
+      "verification_fields": [
+        "Organization name",
+        "Organization type",
+        "Registration number where applicable",
+        "Contact person",
+        "Phone",
+        "Email",
+        "Address and city",
+        "Organization description",
+        "Logo",
+        "Shelter photographs",
+        "Social media links",
+        "Supporting documents"
+      ],
+      "dashboard_metrics": [
+        "Total animals",
+        "Available animals",
+        "Pending animals",
+        "Adopted animals",
+        "Applications received",
+        "Upcoming appointments",
+        "Response performance"
+      ],
+      "pet_management": [
+        "Add animal",
+        "Edit animal",
+        "Upload multiple photographs",
+        "Upload videos",
+        "Add medical information",
+        "Add personality descriptions",
+        "Set adoption requirements",
+        "Set adoption fee",
+        "Mark unavailable",
+        "Update availability",
+        "Archive listing",
+        "View listing performance"
+      ],
+      "application_management": [
+        "View applications",
+        "Review adopter profiles",
+        "View compatibility report",
+        "Request additional information",
+        "Accept or reject",
+        "Add internal notes",
+        "Schedule appointments",
+        "Send messages",
+        "Update application status",
+        "Complete adoption record"
+      ],
+      "foster_management": [
+        "Register foster caregivers",
+        "Assign animal",
+        "Record placement dates",
+        "Share care instructions",
+        "Receive photographs",
+        "Receive health updates",
+        "Request medical assistance",
+        "Transfer animal back to shelter",
+        "Approve foster updates before public display"
+      ],
+      "listing_rules": [
+        "Validate listings before publication.",
+        "Revalidate significant changes to approved listings.",
+        "Only verified organizations receive the verified status.",
+        "Keep internal shelter notes private."
+      ]
+    },
+    "administration_and_moderation": {
+      "capabilities": {
+        "users": [
+          "View",
+          "Verify where applicable",
+          "Suspend",
+          "Manage"
+        ],
+        "shelters": [
+          "Review",
+          "Approve",
+          "Reject",
+          "Suspend"
+        ],
+        "pets": [
+          "Approve",
+          "Reject",
+          "Remove",
+          "Review changes"
+        ],
+        "applications": [
+          "Monitor workflow and abuse reports"
+        ],
+        "reports": [
+          "Review complaints and suspicious activity"
+        ],
+        "lost_found": [
+          "Moderate reports"
+        ],
+        "donations": [
+          "Monitor campaigns and transactions"
+        ],
+        "community": [
+          "Moderate posts and comments"
+        ],
+        "content": [
+          "Manage articles and guides"
+        ],
+        "notifications": [
+          "Send announcements"
+        ],
+        "analytics": [
+          "Adoption and engagement statistics"
+        ],
+        "settings": [
+          "Categories",
+          "Permissions",
+          "Platform configuration"
+        ]
+      },
+      "safety_controls": [
+        "Duplicate pet listing detection",
+        "Suspicious adoption request flags",
+        "Fake shelter detection",
+        "Scam reporting",
+        "Misleading medical information review",
+        "Animal abuse reports",
+        "Blocked users",
+        "Audit logs"
+      ],
+      "audit_requirements": [
+        "Record who performed sensitive administrative actions.",
+        "Record timestamps and relevant before/after values.",
+        "Do not silently alter adoption agreements or medical records."
+      ]
+    },
+    "additional_differentiators": {
+      "rescue_to_home_stories": "Adoption success stories with consent-based before-and-after photographs and adopter experiences.",
+      "compare_pets": "Compare up to three animals by age, size, energy, medical needs, household suitability, and compatibility.",
+      "nearby_animal_services": "Find verified shelters, veterinary clinics, rescue centers, pet-friendly spaces, and emergency veterinary services.",
+      "first_30_days": "A guided post-adoption plan for settling in, feeding, veterinary visits, socialization, and training.",
+      "foster_before_adoption": "Allow appropriate temporary fostering before a permanent adoption decision.",
+      "emergency_pet_help": "Verified veterinary contacts, basic first-aid guidance, and emergency instructions with clear limitations.",
+      "family_decision_sharing": "Share shortlisted pets with household members for reactions and discussion.",
+      "volunteer_marketplace": "Shelter-posted opportunities for walking, transport, feeding, photography, fundraising, and temporary care."
+    }
+  },
+  "mobile_screen_specifications": [
+    {
+      "id": "S01",
+      "name": "Splash",
+      "layout": [
+        "Ivory background",
+        "Centered custom PawHaven logo",
+        "Small hand-drawn paw illustration",
+        "Brand name",
+        "Tagline",
+        "Subtle loading animation"
+      ],
+      "actions": []
+    },
+    {
+      "id": "S02",
+      "name": "Onboarding",
+      "layout": [
+        "Three introduction slides",
+        "Illustration occupying approximately 50-55 percent",
+        "Large heading",
+        "Short description",
+        "Progress indicator",
+        "Skip and Next",
+        "Get started on final slide"
+      ],
+      "slide_messages": [
+        "Find your companion.",
+        "Give them a second chance.",
+        "Build a lifetime of memories."
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "Location and preferences",
+      "layout": [
+        "Location permission or manual city selection",
+        "Illustrated animal selection tiles",
+        "Browse all or personalized matches choice"
+      ],
+      "rules": [
+        "Allow manual location if permission is denied.",
+        "Explain why location improves nearby discovery."
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "Sign in and registration",
+      "layout": [
+        "Logo",
+        "Welcome heading",
+        "Email input",
+        "Password input with visibility toggle",
+        "Forgot password",
+        "Sign-in button",
+        "Google sign-in",
+        "Register link",
+        "Guest browsing",
+        "Terms and privacy links"
+      ],
+      "rules": [
+        "Registration is separate.",
+        "Validate inputs and show useful error messages."
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "Home dashboard",
+      "layout": [
+        "Greeting and profile photo",
+        "Location selector",
+        "Notification bell",
+        "Large editorial hero photograph and find-companion action",
+        "Animal category shortcuts",
+        "Recommended pets with match scores",
+        "Nearby rescues",
+        "New arrivals",
+        "Adoption stories",
+        "Five-item bottom navigation: Home, Discover, Saved, Messages, Profile"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "Discover",
+      "layout": [
+        "Title",
+        "Search bar",
+        "Filter button with count",
+        "Animal category selector",
+        "Sort control",
+        "Two-column pet grid",
+        "Pet photographs",
+        "Name, age, location, favorite control, availability"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "Advanced filters",
+      "layout": [
+        "Animal type",
+        "Breed",
+        "Age range",
+        "Gender",
+        "Size",
+        "Distance slider",
+        "Personality",
+        "Health",
+        "Household compatibility",
+        "Training",
+        "Availability",
+        "Location",
+        "Fixed Reset and Show Results actions"
+      ],
+      "rules": [
+        "Preserve selected filters when returning from a pet profile."
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "Pet details",
+      "layout": [
+        "Full-width photo gallery",
+        "Back, favorite, and share actions",
+        "Pet identity and shelter verification",
+        "Compatibility score and explanation",
+        "Personality",
+        "About me story",
+        "Health passport",
+        "Household compatibility",
+        "Shelter information",
+        "Sticky Ask and Apply actions"
+      ],
+      "rules": [
+        "Ask about a pet must not submit an adoption application."
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "Matching questionnaire",
+      "layout": [
+        "One question per screen or small logical group",
+        "Progress indicator",
+        "Question and explanation",
+        "Selection cards",
+        "Back and Continue",
+        "Save and resume",
+        "Validation"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "Match results",
+      "layout": [
+        "Best matches",
+        "Compatibility score",
+        "Reasons for match",
+        "Potential challenges",
+        "View pet",
+        "Save pet"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "Favorites",
+      "layout": [
+        "Saved pets",
+        "Collections",
+        "Compare action",
+        "Availability status",
+        "Remove favorite",
+        "Recently unavailable section",
+        "Share collection"
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "Adoption application",
+      "layout": [
+        "Multi-step form",
+        "Progress indicator",
+        "Clearly labelled fields",
+        "Helpful examples",
+        "Save draft",
+        "Back and Continue",
+        "Final review"
+      ],
+      "rules": [
+        "Use calm, supportive language.",
+        "Validate each step."
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "My applications",
+      "layout": [
+        "Active, Completed, and Withdrawn tabs",
+        "Pet photo and name",
+        "Shelter",
+        "Application date",
+        "Status",
+        "Next action",
+        "View details"
+      ]
+    },
+    {
+      "id": "S14",
+      "name": "Appointment booking",
+      "layout": [
+        "Shelter details",
+        "Meeting type",
+        "Available dates",
+        "Time slots",
+        "Location or meeting link",
+        "Additional notes",
+        "Confirm booking"
+      ],
+      "rules": [
+        "Only show backend-confirmed available slots.",
+        "Prevent double booking."
+      ]
+    },
+    {
+      "id": "S15",
+      "name": "Messages",
+      "layout": [
+        "Inbox with shelter image, name, verification, pet context, last message, timestamp, unread count",
+        "Chat with text, image attachments, pet preview, appointment card, application card, report and block"
+      ]
+    },
+    {
+      "id": "S16",
+      "name": "Notifications",
+      "layout": [
+        "Adoption",
+        "Messages",
+        "Appointments",
+        "Pet matches",
+        "Pet care",
+        "Community",
+        "Mark all as read",
+        "Notification preferences",
+        "Deep links"
+      ]
+    },
+    {
+      "id": "S17",
+      "name": "My adopted pets",
+      "layout": [
+        "Pet photograph and name",
+        "Adoption anniversary",
+        "Health overview",
+        "Next vaccination",
+        "Upcoming appointments",
+        "Daily care checklist",
+        "Health records",
+        "Journey timeline"
+      ],
+      "empty_state": "Encourage discovery when the user has not adopted an animal."
+    },
+    {
+      "id": "S18",
+      "name": "Pet health records",
+      "layout": [
+        "Overview tab",
+        "Vaccinations tab",
+        "Medication tab",
+        "Vet visits tab",
+        "Weight history tab",
+        "Documents tab",
+        "Add record",
+        "Attach document",
+        "Set reminder"
+      ]
+    },
+    {
+      "id": "S19",
+      "name": "Community",
+      "layout": [
+        "Adoption success stories",
+        "Lost and found",
+        "Rescue requests",
+        "Volunteer opportunities",
+        "Foster opportunities",
+        "Donation campaigns"
+      ],
+      "rules": [
+        "Prioritize photographs, location context, and clear actions."
+      ]
+    },
+    {
+      "id": "S20",
+      "name": "Lost and found",
+      "layout": [
+        "I lost a pet action",
+        "I found a pet action",
+        "Location-based list",
+        "Map",
+        "Report details",
+        "Safe contact options"
+      ]
+    },
+    {
+      "id": "S21",
+      "name": "Rescue request",
+      "layout": [
+        "Animal photo",
+        "Species",
+        "Location",
+        "Condition",
+        "Urgency",
+        "Description",
+        "Contact method",
+        "Submit"
+      ],
+      "rules": [
+        "Explain that submission does not guarantee immediate rescue."
+      ]
+    },
+    {
+      "id": "S22",
+      "name": "Shelter details",
+      "layout": [
+        "Cover photograph",
+        "Organization logo",
+        "Verified badge",
+        "About",
+        "Location",
+        "Contact details",
+        "Opening hours",
+        "Available animals",
+        "Adoption process",
+        "Verified adopter feedback where available",
+        "Report organization"
+      ]
+    },
+    {
+      "id": "S23",
+      "name": "Volunteer and foster",
+      "layout": [
+        "Available opportunities",
+        "Organization",
+        "Work type",
+        "Location",
+        "Time commitment",
+        "Requirements",
+        "Apply",
+        "My applications"
+      ]
+    },
+    {
+      "id": "S24",
+      "name": "Profile",
+      "layout": [
+        "Profile photo",
+        "Name",
+        "City",
+        "Verification status",
+        "Personal information",
+        "Adoption applications",
+        "Adopted pets",
+        "Saved pets",
+        "Saved searches",
+        "Appointments",
+        "Contributions",
+        "Volunteer activity",
+        "Settings",
+        "Privacy",
+        "Help",
+        "About",
+        "Logout"
+      ]
+    },
+    {
+      "id": "S25",
+      "name": "Settings",
+      "layout": [
+        "Edit profile",
+        "Change password",
+        "Notification preferences",
+        "Location permissions",
+        "Privacy controls",
+        "Language",
+        "Accessibility",
+        "Theme",
+        "Blocked accounts",
+        "Delete account",
+        "Terms",
+        "Privacy policy"
+      ]
+    }
+  ],
+  "navigation": {
+    "primary_bottom_navigation": [
+      {
+        "label": "Home",
+        "destination": "Home dashboard"
+      },
+      {
+        "label": "Discover",
+        "destination": "Pet discovery"
+      },
+      {
+        "label": "Saved",
+        "destination": "Favorites"
+      },
+      {
+        "label": "Messages",
+        "destination": "Messaging inbox"
+      },
+      {
+        "label": "Profile",
+        "destination": "User profile"
+      }
+    ],
+    "secondary_destinations": [
+      "Applications",
+      "Appointments",
+      "Pet care",
+      "Community",
+      "Lost and found",
+      "Rescue requests",
+      "Volunteering",
+      "Fostering",
+      "Settings"
+    ],
+    "rules": [
+      "Keep primary navigation consistent across adopter screens.",
+      "Use role-specific navigation for shelters and foster caregivers.",
+      "Use deep links from notifications to the relevant record or screen.",
+      "Preserve form and filter state where appropriate."
+    ]
+  },
+  "user_journeys": {
+    "adopter": [
+      "Open app",
+      "Browse pets",
+      "Open pet details",
+      "Register or sign in when an account-specific action is needed",
+      "Complete adoption application",
+      "Shelter reviews application",
+      "Provide additional details if requested",
+      "Receive decision",
+      "Attend meet-and-greet",
+      "Complete agreement and handover",
+      "Access post-adoption pet-care dashboard"
+    ],
+    "shelter": [
+      "Register organization",
+      "Submit verification information",
+      "Receive approval",
+      "Create pet listing",
+      "Listing is validated and published",
+      "Receive application",
+      "Review adopter",
+      "Schedule meeting",
+      "Complete adoption",
+      "Update pet availability and record"
+    ]
+  },
+  "technical_architecture": {
+    "preferred_stack": {
+      "frontend": "Flutter and Dart",
+      "state_management": "Riverpod",
+      "navigation": "GoRouter",
+      "authentication": "Firebase Authentication",
+      "database": "Cloud Firestore",
+      "file_storage": "Firebase Storage",
+      "push_notifications": "Firebase Cloud Messaging",
+      "server_logic": "Firebase Cloud Functions",
+      "maps": "Google Maps or OpenStreetMap",
+      "local_preferences": "SharedPreferences or Hive",
+      "image_loading": "CachedNetworkImage",
+      "optional_ai": "External API or TensorFlow Lite"
+    },
+    "architecture": "Feature-based architecture with separation of presentation, domain, and data responsibilities.",
+    "folder_structure": {
+      "lib": {
+        "main.dart": "Application entry point",
+        "app.dart": "Application configuration",
+        "core": [
+          "constants",
+          "theme",
+          "routing",
+          "utils",
+          "services",
+          "widgets"
+        ],
+        "models": [
+          "user_model.dart",
+          "pet_model.dart",
+          "shelter_model.dart",
+          "adoption_model.dart",
+          "appointment_model.dart",
+          "message_model.dart",
+          "notification_model.dart"
+        ],
+        "features": [
+          "authentication",
+          "onboarding",
+          "home",
+          "discovery",
+          "pet_details",
+          "matching",
+          "favorites",
+          "applications",
+          "appointments",
+          "messaging",
+          "notifications",
+          "pet_care",
+          "community",
+          "lost_found",
+          "shelters",
+          "volunteering",
+          "profile",
+          "settings"
+        ],
+        "shared": [
+          "widgets",
+          "components",
+          "extensions"
+        ],
+        "assets": [
+          "images",
+          "illustrations",
+          "icons",
+          "logos",
+          "fonts"
+        ]
+      }
+    },
+    "firestore_collections": [
+      "users",
+      "pets",
+      "shelters",
+      "adoption_applications",
+      "appointments",
+      "conversations",
+      "messages",
+      "notifications",
+      "favorites",
+      "saved_searches",
+      "adopted_pets",
+      "health_records",
+      "vaccinations",
+      "medications",
+      "community_posts",
+      "lost_found_reports",
+      "rescue_requests",
+      "volunteer_opportunities",
+      "foster_assignments",
+      "donation_campaigns",
+      "audit_logs"
+    ],
+    "pet_document_fields": [
+      "name",
+      "species",
+      "breed",
+      "estimatedAge",
+      "gender",
+      "size",
+      "weight",
+      "description",
+      "personality",
+      "compatibility",
+      "healthInformation",
+      "photoUrls",
+      "videoUrls",
+      "shelterId",
+      "fosterId",
+      "location",
+      "adoptionFee",
+      "status",
+      "createdAt",
+      "updatedAt"
+    ],
+    "security_requirements": [
+      "Firestore security rules",
+      "Role-based authorization",
+      "Server-side validation of sensitive workflow changes",
+      "Private document storage and scoped access",
+      "Secure authentication",
+      "Audit logging",
+      "Data minimization",
+      "Account deletion and retention policy",
+      "Rate limiting and abuse prevention where applicable",
+      "No privileged service credentials in the mobile app"
+    ]
+  },
+  "ai_and_automation": {
+    "recommended_features": [
+      {
+        "name": "Pet compatibility matching",
+        "priority": "High",
+        "implementation": "Transparent deterministic weighted algorithm",
+        "caution": "Do not use a generative model to invent compatibility scores."
+      },
+      {
+        "name": "Dog breed suggestion",
+        "priority": "Later",
+        "implementation": "Optional image classification model",
+        "reference": "DogBreedClassification / MobileNetV2, 120 dog breed classes",
+        "caution": "Treat results as suggestions; mixed-breed animals require human confirmation."
+      },
+      {
+        "name": "Pet listing writing assistant",
+        "priority": "Medium",
+        "implementation": "Generate a draft from shelter-provided facts",
+        "caution": "Shelter staff must review; never invent health or temperament claims."
+      },
+      {
+        "name": "Adoption FAQ assistant",
+        "priority": "Medium",
+        "implementation": "Ground answers in approved platform policies and care resources",
+        "caution": "No veterinary diagnosis or automatic adoption decisions."
+      },
+      {
+        "name": "Duplicate listing detection",
+        "priority": "Medium",
+        "implementation": "Image similarity and listing metadata checks",
+        "caution": "Flag for human review rather than automatically rejecting."
+      }
+    ],
+    "research_resources": [
+      {
+        "name": "TensorFlow Lite ImageClassifier",
+        "url": "https://www.tensorflow.org/lite/inference_with_metadata/task_library/image_classifier"
+      },
+      {
+        "name": "TensorFlow Lite Model Maker",
+        "url": "https://www.tensorflow.org/lite/models/modify/model_maker"
+      }
+    ]
+  },
+  "open_source_references": [
+    {
+      "name": "Pet Adopt Flutter",
+      "repository": "https://github.com/JSebastianOspina",
+      "use": "Review pet adoption UI and Flutter screen organization.",
+      "caution": "Inspect the actual repository, backend completeness, license, dependencies, and maintenance before reuse."
+    },
+    {
+      "name": "PetPatrol",
+      "repository": "https://github.com/abirmhasan/PetPatrol",
+      "use": "Reference for Firebase, pet listings, lost and found, messaging, and veterinary appointment concepts.",
+      "caution": "Review license, security rules, and code quality before reuse."
+    },
+    {
+      "name": "PetPal",
+      "repository": "https://github.com/Ranwael/PetPal",
+      "use": "Reference for pet health records, reminders, veterinary searches, and MVVM concepts.",
+      "caution": "Review current compatibility and maintenance."
+    }
+  ],
+  "asset_generation_plan": {
+    "target_inventory": {
+      "brand_logo_variations": {
+        "quantity": 3,
+        "formats": [
+          "SVG",
+          "PNG"
+        ]
+      },
+      "custom_interface_icons": {
+        "quantity": "20-25",
+        "formats": [
+          "SVG"
+        ]
+      },
+      "onboarding_illustrations": {
+        "quantity": 3,
+        "formats": [
+          "PNG",
+          "WebP"
+        ]
+      },
+      "empty_state_illustrations": {
+        "quantity": "8-10",
+        "formats": [
+          "PNG",
+          "WebP"
+        ]
+      },
+      "community_illustrations": {
+        "quantity": 4,
+        "formats": [
+          "PNG",
+          "WebP"
+        ]
+      },
+      "animal_photographs": {
+        "quantity": "30-40",
+        "formats": [
+          "WebP"
+        ]
+      },
+      "shelter_photographs": {
+        "quantity": "5-8",
+        "formats": [
+          "WebP"
+        ]
+      },
+      "success_story_photographs": {
+        "quantity": "6-8",
+        "formats": [
+          "WebP"
+        ]
+      },
+      "decorative_backgrounds": {
+        "quantity": "3-5",
+        "formats": [
+          "PNG",
+          "WebP"
+        ]
+      }
+    },
+    "photography_policy": {
+      "real_listings": "Use genuine photographs of the actual animal.",
+      "demo_content": "AI-generated animal photographs must be clearly labelled as demonstration content and must never be presented as real adoptable animals.",
+      "consistency": "Use natural daylight, eye-level portraits, uncluttered backgrounds, accurate fur colors, and consistent image quality."
+    },
+    "generation_prompts": [
+      {
+        "asset": "Brand mascot",
+        "prompt": "Create a distinctive hand-drawn brand mascot for a premium animal adoption organization. Feature a friendly rescue dog and a small cat sitting together. Organic hand-drawn outlines, forest-green strokes, muted terracotta details, warm ivory background, tasteful editorial illustration, simple recognizable silhouettes. No text, no gradients, no 3D rendering."
+      },
+      {
+        "asset": "Onboarding illustration",
+        "prompt": "Create an elegant editorial illustration of a young person meeting and adopting a rescued dog. The dog should look joyful and approachable. Use organic shapes, delicate outlines, warm ivory, sage green and terracotta. Sophisticated children's-book-inspired artwork, premium brand identity, isolated composition, transparent background if supported. No text or logos."
+      },
+      {
+        "asset": "Empty discovery",
+        "prompt": "Create a minimal hand-drawn illustration for an empty pet discovery search result. A curious small rescue dog looking through a magnifying glass, organic outlines, muted forest-green and terracotta details, warm ivory palette, elegant editorial illustration, centered isolated composition. No text."
+      },
+      {
+        "asset": "Adoption success",
+        "prompt": "Create a warm, emotionally engaging editorial illustration showing a formerly homeless rescue dog comfortably resting in its new home with its adopter. Soft organic outlines, sophisticated muted colors, forest green, ivory and terracotta. Consistent premium animal welfare brand illustration. No text."
+      }
+    ]
+  },
+  "business_rules_and_edge_cases": [
+    {
+      "scenario": "Pet adopted by another person",
+      "behavior": "Update availability promptly and prevent new applications."
+    },
+    {
+      "scenario": "Pet becomes unavailable",
+      "behavior": "Disable new applications and explain the status to users."
+    },
+    {
+      "scenario": "Duplicate application",
+      "behavior": "Prevent accidental duplicate submissions for the same pet and adopter."
+    },
+    {
+      "scenario": "Internet connection lost",
+      "behavior": "Show cached data where safe and retry actions idempotently."
+    },
+    {
+      "scenario": "Shelter suspended",
+      "behavior": "Disable or hide its listings according to moderation policy."
+    },
+    {
+      "scenario": "Application rejected",
+      "behavior": "Notify the applicant and provide an appropriate next step or explanation."
+    },
+    {
+      "scenario": "Appointment cancelled",
+      "behavior": "Release the reserved time slot."
+    },
+    {
+      "scenario": "User blocks shelter",
+      "behavior": "Prevent further direct messages according to block policy."
+    },
+    {
+      "scenario": "Pet listing reported",
+      "behavior": "Create a moderation case and preserve relevant evidence."
+    },
+    {
+      "scenario": "Missing medical information",
+      "behavior": "Display unknown or not provided; do not infer healthy."
+    },
+    {
+      "scenario": "User deletes account",
+      "behavior": "Apply documented deletion and legally/operationally required retention policy."
+    },
+    {
+      "scenario": "Approved listing materially edited",
+      "behavior": "Revalidate significant changes before continuing publication."
+    },
+    {
+      "scenario": "Adopted pet goes missing",
+      "behavior": "Allow owner to create a lost-pet report."
+    },
+    {
+      "scenario": "Pet passes away",
+      "behavior": "Allow compassionate closure of pet-care records."
+    },
+    {
+      "scenario": "User changes matching preferences",
+      "behavior": "Recalculate recommendations."
+    },
+    {
+      "scenario": "Adoption completed",
+      "behavior": "Create an adoption record after required confirmations."
+    },
+    {
+      "scenario": "Unsafe file uploaded",
+      "behavior": "Validate file type, size, and access permissions."
+    },
+    {
+      "scenario": "Notification delivery fails",
+      "behavior": "Retry safely without creating duplicate notifications."
+    }
+  ],
+  "non_functional_requirements": [
+    "Accessibility and screen-reader labels",
+    "Adequate color contrast",
+    "Dynamic text scaling",
+    "Responsive layouts",
+    "Keyboard handling",
+    "Loading skeletons",
+    "Error states",
+    "Empty states",
+    "Offline handling",
+    "Image compression",
+    "Pagination or lazy loading",
+    "Secure authentication",
+    "Secure document access",
+    "Data backups",
+    "Privacy controls",
+    "Localization support",
+    "English and Urdu language support",
+    "Performance monitoring",
+    "Automated and manual testing"
+  ],
+  "development_roadmap": [
+    {
+      "phase": 1,
+      "name": "Brand and foundation",
+      "deliverables": [
+        "Project structure",
+        "Design tokens",
+        "Fonts",
+        "Custom icons",
+        "Splash",
+        "Onboarding",
+        "Authentication",
+        "User profiles"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Adoption experience",
+      "deliverables": [
+        "Home",
+        "Discovery",
+        "Search",
+        "Filters",
+        "Pet details",
+        "Favorites",
+        "Pet comparison"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Intelligent matching",
+      "deliverables": [
+        "Questionnaire",
+        "Compatibility algorithm",
+        "Match results",
+        "Saved preferences",
+        "Matching alerts"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Adoption workflow",
+      "deliverables": [
+        "Applications",
+        "Application tracking",
+        "Appointments",
+        "Messaging",
+        "Notifications",
+        "Adoption completion"
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Shelter ecosystem",
+      "deliverables": [
+        "Organization registration",
+        "Verification",
+        "Shelter dashboard",
+        "Listing management",
+        "Application management",
+        "Foster management"
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "After adoption",
+      "deliverables": [
+        "Adopted pets",
+        "Health records",
+        "Medical reminders",
+        "Care calendar",
+        "Pet journey"
+      ]
+    },
+    {
+      "phase": 7,
+      "name": "Community",
+      "deliverables": [
+        "Lost and found",
+        "Rescue requests",
+        "Volunteer opportunities",
+        "Foster applications",
+        "Adoption stories"
+      ]
+    },
+    {
+      "phase": 8,
+      "name": "Admin and quality assurance",
+      "deliverables": [
+        "Admin dashboard",
+        "Moderation",
+        "Analytics",
+        "Security testing",
+        "Performance optimization",
+        "End-to-end testing"
+      ]
+    }
+  ],
+  "feature_priorities": {
+    "essential": [
+      "Authentication",
+      "Pet discovery and filters",
+      "Pet profiles",
+      "Favorites",
+      "Matching algorithm",
+      "Adoption applications",
+      "Application tracking",
+      "Shelter accounts",
+      "Pet listing management",
+      "Messaging",
+      "Appointment booking",
+      "Notifications",
+      "Admin moderation",
+      "Adopted pet dashboard",
+      "Health records and reminders"
+    ],
+    "high": [
+      "Lost and found",
+      "Community",
+      "Foster management",
+      "Volunteer management"
+    ],
+    "later": [
+      "Donations",
+      "AI breed recognition",
+      "AI adoption assistant",
+      "Advanced analytics"
+    ],
+    "implementation_rule": "Essential modules must be functional with real backend integration. Future features may be clearly labelled as coming soon, but must not contain fake working buttons."
+  },
+  "quality_and_acceptance_criteria": [
+    "Consistent PawHaven branding across all screens",
+    "Functional navigation",
+    "Working backend integration for implemented features",
+    "Proper form validation",
+    "Secure role-based access",
+    "Realistic end-to-end adoption workflow",
+    "Responsive layouts",
+    "Loading, error, empty, and success states",
+    "No placeholder actions presented as functional",
+    "Real animal listings distinguishable from demo data",
+    "All sensitive status changes validated by backend",
+    "Existing functionality remains intact when new phases are added",
+    "Maintain completed, pending, and blocked implementation checklist"
+  ],
+  "flutter_development_contract": {
+    "initial_steps": [
+      "Inspect the existing Flutter project and report its structure and current state.",
+      "Establish the design system and reusable components.",
+      "Implement authentication and onboarding.",
+      "Implement the adopter-facing discovery experience.",
+      "Continue through adoption, shelter, care, community, and admin modules."
+    ],
+    "rules": [
+      "Do not implement the entire app in one giant file.",
+      "Do not create buttons without working actions.",
+      "Do not show hardcoded fake success messages.",
+      "Do not claim a real adoption, booking, or application occurred unless backend confirms it.",
+      "Implement loading, empty, error, and success states for major features.",
+      "Use consistent navigation and reusable design components.",
+      "Validate all forms.",
+      "Use realistic sample data for development and label it as demo data.",
+      "Do not invent verified shelters or real adoption listings.",
+      "Ensure responsive layouts and accessibility.",
+      "Never expose private adopter information or shelter documents.",
+      "Preserve working functionality when adding features.",
+      "Test the complete adoption workflow.",
+      "Document functionality that cannot yet be implemented."
+    ],
+    "definition_of_done": "The finished application has consistent branding, functional navigation, working backend integration, proper validation, secure role-based access, realistic adoption workflows, responsive screens, complete loading/error/empty states, and no placeholder actions presented as working functionality."
+  }
+}

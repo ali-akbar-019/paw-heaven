@@ -30,7 +30,7 @@ class Community extends StatelessWidget {
                   trailing: r['closed'] != null ? null : TextButton(onPressed: () => store.closeReport(r), child: const Text('Resolve')),
                 ),
               ),
-            const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Text('Volunteer and foster', style: title)),
+            Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text('Volunteer and foster', style: title)),
             for (final o in openings.entries)
               ListTile(
                 title: Text(o.value),

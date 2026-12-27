@@ -4,6 +4,7 @@ import 'screens.dart';
 import 'shelter.dart';
 import 'care.dart';
 import 'community.dart';
+import 'settings.dart';
 
 /// Returns true if signed in, otherwise opens sign-in.
 bool signedIn(BuildContext c) {
@@ -64,7 +65,9 @@ class Profile extends StatelessWidget {
   Widget build(BuildContext context) {
     final u = store.user;
     return ListView(padding: const EdgeInsets.all(22), children: [
-      const Text('Profile', style: title),
+      Text('Profile', style: title),
+      OutlinedButton(onPressed: () => open(context, const Notifications()), child: Text('Notifications (${store.notices.length})')),
+      OutlinedButton(onPressed: () => open(context, const Settings()), child: const Text('Settings')),
       FilledButton.tonal(onPressed: () => open(context, const Community()), child: const Text('Community')),
       FilledButton.tonal(onPressed: () => open(context, const MyPets()), child: const Text('My adopted pets')),
       OutlinedButton(onPressed: () => open(context, const Shelter()), child: const Text('Open shelter demo mode')),

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'main.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'account.dart';
 import 'filters.dart';
 import 'messages.dart';
 
 void open(BuildContext c, Widget w) => Navigator.push(c, MaterialPageRoute(builder: (_) => w));
-const title = TextStyle(fontFamily: 'serif', fontSize: 30, color: forest);
+TextStyle get title => GoogleFonts.dmSerifDisplay(fontSize: 30);
 
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});

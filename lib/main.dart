@@ -1,20 +1,67 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'data.dart';
 import 'screens.dart';
 
 const forest = Color(0xFF354B3B), ivory = Color(0xFFF4F0E8), sand = Color(0xFFD6B99B), terracotta = Color(0xFFC77C61);
 
+ThemeData theme(Brightness b) {
+  final dark = b == Brightness.dark;
+  final scheme = ColorScheme.fromSeed(seedColor: forest, brightness: b, secondary: terracotta, primary: dark ? null : forest, surface: dark ? null : ivory);
+  final base = ThemeData(colorScheme: scheme);
+  final round = RoundedRectangleBorder(borderRadius: BorderRadius.circular(18));
+  return base.copyWith(
+    textTheme: GoogleFonts.dmSansTextTheme(base.textTheme),
+    cardTheme: CardThemeData(elevation: 0, color: scheme.surfaceContainerHigh, shape: round, margin: const EdgeInsets.symmetric(vertical: 6)),
+    inputDecorationTheme: InputDecorationTheme(filled: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
+    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), shape: round)),
+  );
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await store.load();
-  runApp(MaterialApp(
-    title: 'PawHaven',
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: forest, primary: forest, secondary: terracotta, surface: ivory),
-      scaffoldBackgroundColor: ivory,
-      filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52))),
+  runApp(ListenableBuilder(
+    listenable: store,
+    builder: (_, __) => MaterialApp(
+      title: 'PawHaven',
+      debugShowCheckedModeBanner: false,
+      theme: theme(Brightness.light),
+      darkTheme: theme(Brightness.dark),
+      themeMode: store.dark ? ThemeMode.dark : ThemeMode.light,
+      home: const Splash(),
     ),
-    home: ListenableBuilder(listenable: store, builder: (_, __) => store.onboarded ? const Shell() : const Onboarding()),
   ));
+}
+
+class Splash extends StatefulWidget {
+  const Splash({super.key});
+  @override
+  State<Splash> createState() => _SplashState();
+}
+
+class _SplashState extends State<Splash> {
+  bool done = false;
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(milliseconds: 1200), () { if (mounted) setState(() => done = true); });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!done) {
+      return Scaffold(
+        backgroundColor: forest,
+        body: Center(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.pets, size: 88, color: sand),
+            const SizedBox(height: 16),
+            Text('PawHaven', style: GoogleFonts.dmSerifDisplay(fontSize: 40, color: ivory)),
+          ]),
+        ),
+      );
+    }
+    return ListenableBuilder(listenable: store, builder: (_, __) => store.onboarded ? const Shell() : const Onboarding());
+  }
 }
