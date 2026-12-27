@@ -174,18 +174,28 @@ class Apply extends StatefulWidget {
 
 class _ApplyState extends State<Apply> {
   final reason = TextEditingController();
+  String home = 'Apartment', experience = 'First pet';
   bool agreed = false;
   @override
   void dispose() { reason.dispose(); super.dispose(); }
+  Widget choose(String value, List<String> all, void Function(String) set) => DropdownButton<String>(
+        value: value,
+        isExpanded: true,
+        items: [for (final x in all) DropdownMenuItem(value: x, child: Text(x))],
+        onChanged: (v) => setState(() => set(v!)),
+      );
+
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: Text('Apply for ${widget.p.name}')),
         body: ListView(padding: const EdgeInsets.all(22), children: [
+          choose(home, ['Apartment', 'House with yard', 'House without yard'], (v) => home = v),
+          choose(experience, ['First pet', 'Had pets before', 'Have pets now'], (v) => experience = v),
           TextField(controller: reason, maxLines: 4, onChanged: (_) => setState(() {}), decoration: const InputDecoration(labelText: 'Why do you want to adopt?')),
           CheckboxListTile(value: agreed, onChanged: (v) => setState(() => agreed = v!), title: const Text('I accept the responsibility of long-term care')),
           FilledButton(
               onPressed: agreed && reason.text.trim().isNotEmpty
-                  ? () { store.apply(widget.p.id, reason.text.trim()); Navigator.pop(context); }
+                  ? () { store.apply(widget.p.id, '$home · $experience\n${reason.text.trim()}'); Navigator.pop(context); }
                   : null,
               child: const Text('Save application')),
         ]),

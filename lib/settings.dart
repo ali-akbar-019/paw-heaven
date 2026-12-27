@@ -11,7 +11,7 @@ class Settings extends StatelessWidget {
           builder: (context, _) => ListView(children: [
             SwitchListTile(title: const Text('Dark mode'), value: store.dark, onChanged: (v) => store.setting(dark: v)),
             SwitchListTile(title: const Text('In-app notifications'), value: store.alerts, onChanged: (v) => store.setting(alerts: v)),
-            const ListTile(title: Text('Privacy'), subtitle: Text('Your data stays on this phone. Deleting your profile removes your activity.')),
+            const ListTile(title: Text('Privacy'), subtitle: Text('Your data stays on this phone. Deleting your profile removes your applications, messages, saved pets and health records.')),
           ]),
         ),
       );

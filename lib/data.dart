@@ -60,6 +60,23 @@ class Store extends ChangeNotifier {
   final status = <String, String>{}, visits = <String, String>{};
   final hidden = <String>{}, interests = <String>{};
   final notices = <String>[];
+  final shelters = <Map<String, String>>[
+    {'Name': 'Sunny Paws (demo)', 'City': 'Islamabad', 'About': 'Fictional shelter for dogs and cats.', 'state': 'Verified'},
+    {'Name': 'Little Tails (demo)', 'City': 'Lahore', 'About': 'Fictional small animal rescue.', 'state': 'Pending verification'},
+  ];
+  final stories = <Map<String, String>>[
+    {'Title': 'Momo finds a window (demo)', 'Your story': 'A sample story about a shy cat settling into a new home.'},
+  ];
+  void addShelter(Map<String, String> m) { shelters.add({...m, 'state': 'Pending verification'}); _commit(); }
+  void toggleVerified(Map<String, String> m) { m['state'] = m['state'] == 'Verified' ? 'Pending verification' : 'Verified'; _commit(); }
+  void addStory(Map<String, String> m) { stories.add(Map.of(m)); _commit(); }
+  void removeReport(Map<String, String> r) { reports.remove(r); _commit(); }
+  void _restore(String key, List<Map<String, String>> list) {
+    final raw = _prefs.getString(key);
+    if (raw != null) {
+      list..clear()..addAll([for (final m in jsonDecode(raw)) Map<String, String>.from(m)]);
+    }
+  }
   bool dark = false, alerts = true;
   void _notice(String id, String text) { if (alerts) notices.add('${pet(id).name}: $text'); }
   void clearNotices() { notices.clear(); _commit(); }
@@ -117,6 +134,8 @@ class Store extends ChangeNotifier {
     status.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('status') ?? '{}')));
     visits.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('visits') ?? '{}')));
     hidden.addAll(_prefs.getStringList('hidden') ?? []);
+    _restore('shelters', shelters);
+    _restore('stories', stories);
     notices.addAll(_prefs.getStringList('notices') ?? []);
     dark = _prefs.getBool('dark') ?? false;
     alerts = _prefs.getBool('alerts') ?? true;
@@ -146,6 +165,8 @@ class Store extends ChangeNotifier {
     _prefs.setStringList('hidden', hidden.toList());
     _prefs.setStringList('interests', interests.toList());
     _prefs.setStringList('notices', notices);
+    _prefs.setString('shelters', jsonEncode(shelters));
+    _prefs.setString('stories', jsonEncode(stories));
     _prefs.setBool('dark', dark);
     _prefs.setBool('alerts', alerts);
     _prefs.setString('chats', jsonEncode(chats));

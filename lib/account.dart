@@ -5,6 +5,7 @@ import 'shelter.dart';
 import 'care.dart';
 import 'community.dart';
 import 'settings.dart';
+import 'admin.dart';
 
 /// Returns true if signed in, otherwise opens sign-in.
 bool signedIn(BuildContext c) {
@@ -68,6 +69,8 @@ class Profile extends StatelessWidget {
       Text('Profile', style: title),
       OutlinedButton(onPressed: () => open(context, const Notifications()), child: Text('Notifications (${store.notices.length})')),
       OutlinedButton(onPressed: () => open(context, const Settings()), child: const Text('Settings')),
+      OutlinedButton(onPressed: () => open(context, const Directory()), child: const Text('Shelters and stories')),
+      TextButton(onPressed: () => open(context, const Admin()), child: const Text('Open admin demo mode')),
       FilledButton.tonal(onPressed: () => open(context, const Community()), child: const Text('Community')),
       FilledButton.tonal(onPressed: () => open(context, const MyPets()), child: const Text('My adopted pets')),
       OutlinedButton(onPressed: () => open(context, const Shelter()), child: const Text('Open shelter demo mode')),
