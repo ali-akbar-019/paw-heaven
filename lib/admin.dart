@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'screens.dart';
+import 'community.dart';
 
 /// Short form that saves every field as text.
 class SimpleForm extends StatefulWidget {
@@ -88,6 +89,16 @@ class Admin extends StatelessWidget {
               'Foster and volunteer requests': store.interests.length,
             }.entries)
               ListTile(title: Text(m.key), trailing: Text('${m.value}', style: title)),
+            const Divider(),
+            for (final id in store.interests)
+              ListTile(
+                title: Text(openings[id] ?? id),
+                subtitle: Text(store.decisions[id] ?? 'Pending'),
+                trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                  IconButton(tooltip: 'Approve', icon: const Icon(Icons.check), onPressed: () => store.decide(id, 'Approved')),
+                  IconButton(tooltip: 'Decline', icon: const Icon(Icons.close), onPressed: () => store.decide(id, 'Declined')),
+                ]),
+              ),
             const Divider(),
             for (final s in store.shelters)
               ListTile(

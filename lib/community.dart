@@ -34,6 +34,7 @@ class Community extends StatelessWidget {
             for (final o in openings.entries)
               ListTile(
                 title: Text(o.value),
+                subtitle: store.interests.contains(o.key) ? Text(store.decisions[o.key] ?? 'Pending') : null,
                 trailing: FilledButton.tonal(
                   style: FilledButton.styleFrom(minimumSize: const Size(90, 40)),
                   onPressed: () { if (signedIn(context)) store.toggleInterest(o.key); },

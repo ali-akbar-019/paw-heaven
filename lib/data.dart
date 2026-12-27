@@ -77,10 +77,15 @@ class Store extends ChangeNotifier {
       list..clear()..addAll([for (final m in jsonDecode(raw)) Map<String, String>.from(m)]);
     }
   }
-  bool dark = false, alerts = true;
+  bool dark = false, alerts = true, urdu = false;
+  final links = <String, String>{'1': 'Sunny Paws (demo)', '4': 'Sunny Paws (demo)', '3': 'Little Tails (demo)', '6': 'Little Tails (demo)'};
+  final decisions = <String, String>{};
+  void link(String pet, String shelter) { links[pet] = shelter; _commit(); }
+  void decide(String id, String v) { decisions[id] = v; _commit(); }
   void _notice(String id, String text) { if (alerts) notices.add('${pet(id).name}: $text'); }
   void clearNotices() { notices.clear(); _commit(); }
-  void setting({bool? dark, bool? alerts}) {
+  void setting({bool? dark, bool? alerts, bool? urdu}) {
+    this.urdu = urdu ?? this.urdu;
     this.dark = dark ?? this.dark;
     this.alerts = alerts ?? this.alerts;
     _commit();
@@ -92,7 +97,7 @@ class Store extends ChangeNotifier {
   void send(String id, String m) { (chats[id] ??= []).add(m); if (m.startsWith('s:')) _notice(id, 'new message from the shelter'); _commit(); }
   void addReport(Map<String, String> r) { reports.add(r); _commit(); }
   void closeReport(Map<String, String> r) { r['closed'] = 'yes'; _commit(); }
-  void toggleInterest(String id) { if (!interests.remove(id)) interests.add(id); _commit(); }
+  void toggleInterest(String id) { if (!interests.remove(id)) interests.add(id); decisions.remove(id); _commit(); }
   final records = <Map<String, String>>[];
   void addRecord(Map<String, String> r) { records.add(r); _commit(); }
   void clearDue(Map<String, String> r) { r.remove('due'); _commit(); }
@@ -138,6 +143,9 @@ class Store extends ChangeNotifier {
     _restore('stories', stories);
     notices.addAll(_prefs.getStringList('notices') ?? []);
     dark = _prefs.getBool('dark') ?? false;
+    urdu = _prefs.getBool('urdu') ?? false;
+    links.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('links') ?? '{}')));
+    decisions.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('decisions') ?? '{}')));
     alerts = _prefs.getBool('alerts') ?? true;
     interests.addAll(_prefs.getStringList('interests') ?? []);
     (jsonDecode(_prefs.getString('chats') ?? '{}') as Map).forEach((k, v) => chats[k] = List<String>.from(v));
@@ -168,6 +176,9 @@ class Store extends ChangeNotifier {
     _prefs.setString('shelters', jsonEncode(shelters));
     _prefs.setString('stories', jsonEncode(stories));
     _prefs.setBool('dark', dark);
+    _prefs.setBool('urdu', urdu);
+    _prefs.setString('links', jsonEncode(links));
+    _prefs.setString('decisions', jsonEncode(decisions));
     _prefs.setBool('alerts', alerts);
     _prefs.setString('chats', jsonEncode(chats));
     _prefs.setString('reports', jsonEncode(reports));
@@ -188,7 +199,7 @@ class Store extends ChangeNotifier {
     _commit();
   }
   void signOut() { user = null; _commit(); }
-  void _clear() { saved.clear(); applied.clear(); status.clear(); visits.clear(); records.clear(); notices.clear(); chats.clear(); interests.clear(); reports.clear(); answers = null; _prefs.remove('answers'); }
+  void _clear() { saved.clear(); applied.clear(); status.clear(); visits.clear(); records.clear(); notices.clear(); chats.clear(); interests.clear(); decisions.clear(); reports.clear(); answers = null; _prefs.remove('answers'); }
   void deleteAccount() { _clear(); user = _profile = null; _commit(); }
   void finishOnboarding() { onboarded = true; _commit(); }
   void toggleSaved(String id) { if (!saved.remove(id)) saved.add(id); _commit(); }

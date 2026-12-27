@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
+import 'lang.dart';
 import 'main.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'account.dart';
@@ -27,12 +28,12 @@ class _OnboardingState extends State<Onboarding> {
               const Spacer(),
               const Icon(Icons.pets, size: 120, color: terracotta),
               const SizedBox(height: 32),
-              Text(slides[i], style: title, textAlign: TextAlign.center),
+              Text(tr(slides[i]), style: title, textAlign: TextAlign.center),
               const Spacer(),
               FilledButton(
                   onPressed: () => i < 2 ? setState(() => i++) : store.finishOnboarding(),
-                  child: Text(i < 2 ? 'Next' : 'Get started')),
-              TextButton(onPressed: store.finishOnboarding, child: const Text('Skip')),
+                  child: Text(tr(i < 2 ? 'Next' : 'Get started'))),
+              TextButton(onPressed: store.finishOnboarding, child: Text(tr('Skip'))),
             ]),
           ),
         ),
@@ -51,7 +52,7 @@ class _ShellState extends State<Shell> {
   final filters = Filters();
 
   Widget page(String heading, List<Widget> children) =>
-      ListView(padding: const EdgeInsets.all(22), children: [Text(heading, style: title), const SizedBox(height: 16), ...children]);
+      ListView(padding: const EdgeInsets.all(22), children: [Text(tr(heading), style: title), const SizedBox(height: 16), ...children]);
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -103,12 +104,12 @@ class _ShellState extends State<Shell> {
           ];
           return Scaffold(
             body: SafeArea(child: pages[tab]),
-            bottomNavigationBar: NavigationBar(selectedIndex: tab, onDestinationSelected: (i) => setState(() => tab = i), destinations: const [
-              NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Discover'),
-              NavigationDestination(icon: Icon(Icons.favorite_border), label: 'Saved'),
-              NavigationDestination(icon: Icon(Icons.assignment_outlined), label: 'Applications'),
-              NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'Messages'),
-              NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profile'),
+            bottomNavigationBar: NavigationBar(selectedIndex: tab, onDestinationSelected: (i) => setState(() => tab = i), destinations: [
+              NavigationDestination(icon: Icon(Icons.home_outlined), label: tr('Discover')),
+              NavigationDestination(icon: Icon(Icons.favorite_border), label: tr('Saved')),
+              NavigationDestination(icon: Icon(Icons.assignment_outlined), label: tr('Applications')),
+              NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: tr('Messages')),
+              NavigationDestination(icon: Icon(Icons.person_outline), label: tr('Profile')),
             ]),
           );
         },
@@ -149,6 +150,7 @@ class Details extends StatelessWidget {
               Text(p.story, style: title),
               Text('${p.species} · ${p.breed} · ${p.size} · ${p.city}'),
               const SizedBox(height: 16),
+              if (store.links[p.id] != null) ListTile(leading: const Icon(Icons.home_work_outlined), title: Text(store.links[p.id]!)),
               Text('Vaccinated: ${known(p.vaccinated)}\nGood with children: ${known(p.kids)}\nGood with pets: ${known(p.pets)}\nApartment suitable: ${known(p.flat)}'),
               const SizedBox(height: 16),
               OutlinedButton(onPressed: () { if (signedIn(context)) open(context, Chat(p.id)); }, child: const Text('Ask about this pet')),

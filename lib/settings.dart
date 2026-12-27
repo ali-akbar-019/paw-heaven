@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
+import 'lang.dart';
 
 class Settings extends StatelessWidget {
   const Settings({super.key});
@@ -11,6 +12,7 @@ class Settings extends StatelessWidget {
           builder: (context, _) => ListView(children: [
             SwitchListTile(title: const Text('Dark mode'), value: store.dark, onChanged: (v) => store.setting(dark: v)),
             SwitchListTile(title: const Text('In-app notifications'), value: store.alerts, onChanged: (v) => store.setting(alerts: v)),
+            SwitchListTile(title: const Text('اردو (partial)'), value: store.urdu, onChanged: (v) => store.setting(urdu: v)),
             const ListTile(title: Text('Privacy'), subtitle: Text('Your data stays on this phone. Deleting your profile removes your applications, messages, saved pets and health records.')),
           ]),
         ),

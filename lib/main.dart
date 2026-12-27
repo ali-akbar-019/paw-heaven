@@ -29,6 +29,7 @@ Future<void> main() async {
       theme: theme(Brightness.light),
       darkTheme: theme(Brightness.dark),
       themeMode: store.dark ? ThemeMode.dark : ThemeMode.light,
+      builder: (_, child) => Directionality(textDirection: store.urdu ? TextDirection.rtl : TextDirection.ltr, child: child!),
       home: const Splash(),
     ),
   ));

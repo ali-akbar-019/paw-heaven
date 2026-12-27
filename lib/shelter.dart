@@ -74,6 +74,7 @@ class PetForm extends StatefulWidget {
 
 class _PetFormState extends State<PetForm> {
   final form = GlobalKey<FormState>();
+  late String shelter = store.links[widget.pet?.id] ?? 'Unassigned';
   late final Map<String, dynamic> d = widget.pet?.toJson() ??
       {'id': DateTime.now().millisecondsSinceEpoch.toString(), 'species': 'Dog', 'age': 'Adult', 'size': 'Medium', 'energy': 1, 'flat': false};
 
@@ -108,6 +109,12 @@ class _PetFormState extends State<PetForm> {
               text('breed', 'Breed'),
               text('city', 'City'),
               text('story', 'About'),
+              DropdownButton<String>(
+                value: shelter,
+                isExpanded: true,
+                items: [for (final n in {'Unassigned', shelter, for (final s in store.shelters) s['Name']!}) DropdownMenuItem(value: n, child: Text(n))],
+                onChanged: (v) => setState(() => shelter = v!),
+              ),
               pick<String>('species', 'Species', same(['Dog', 'Cat', 'Rabbit', 'Bird', 'Other'])),
               pick<String>('age', 'Age', same(['Baby', 'Young', 'Adult', 'Senior'])),
               pick<String>('size', 'Size', same(['Small', 'Medium', 'Large'])),
@@ -121,6 +128,7 @@ class _PetFormState extends State<PetForm> {
                   if (!form.currentState!.validate()) return;
                   form.currentState!.save();
                   store.savePet(Pet.fromJson(d));
+                  if (shelter != 'Unassigned' || store.links.containsKey(d['id'])) store.link(d['id'], shelter);
                   Navigator.pop(context);
                 },
                 child: const Text('Save listing'),
