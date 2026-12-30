@@ -1,8 +1,7 @@
 import 'lang.dart';
-import 'dart:convert';
-import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'extras.dart';
+import 'cloud.dart';
 import 'data.dart';
 import 'screens.dart';
 import 'shelter.dart';
@@ -44,7 +43,7 @@ class _SignInState extends State<SignIn> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(22),
             child: Column(children: [
-              const Tx('Demo profile, kept only on this phone.'),
+              const Tx('Your account is created on first sign-in.'),
               field('name', 'Full name', (v) => v.isEmpty ? 'Enter your name' : null),
               field('email', 'Email', (v) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v) ? null : 'Enter a valid email'),
               field('phone', 'Phone (+923001234567)', (v) => RegExp(r'^\+923\d{9}$').hasMatch(v) ? null : 'Use +923XXXXXXXXX'),
@@ -57,17 +56,18 @@ class _SignInState extends State<SignIn> {
               ),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: () {
+                onPressed: () async {
                   if (!form.currentState!.validate()) return;
                   form.currentState!.save();
                   final email = data['email']!.toLowerCase();
                   data['email'] = email;
-                  final hash = sha256.convert(utf8.encode('$email:$password')).toString();
-                  if (!store.passwordOk(email, hash)) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Tx('Wrong password for this profile.')));
+                  data.remove('hash');
+                  final error = await cloudSignIn(email, password);
+                  if (!context.mounted) return;
+                  if (error != null) {
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
                     return;
                   }
-                  data['hash'] = hash;
                   store.signIn(data);
                   Navigator.pop(context);
                 },
@@ -99,7 +99,7 @@ class Profile extends StatelessWidget {
       ] else ...[
         ListTile(title: Text(u['name']!), subtitle: Text('${u['email']}\n${u['phone']}\n${u['city']}')),
         OutlinedButton(onPressed: () => open(context, const SignIn()), child: const Tx('Edit profile')),
-        TextButton(onPressed: store.signOut, child: const Tx('Log out')),
+        TextButton(onPressed: () async { await cloudSignOut(); store.signOut(); }, child: const Tx('Log out')),
         TextButton(
           onPressed: () async {
             final yes = await showDialog<bool>(
@@ -109,7 +109,13 @@ class Profile extends StatelessWidget {
                 TextButton(onPressed: () => Navigator.pop(c, true), child: const Tx('Delete')),
               ]),
             );
-            if (yes == true) store.deleteAccount();
+            if (yes != true) return;
+            try {
+              await cloudDelete();
+              store.deleteAccount();
+            } catch (_) {
+              if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not delete. Log in again and retry.')));
+            }
           },
           child: const Tx('Delete account'),
         ),

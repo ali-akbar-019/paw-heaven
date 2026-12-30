@@ -134,6 +134,21 @@ class Store extends ChangeNotifier {
     _commit();
   }
   bool onboarded = false;
+  void Function(String id, String reason)? onApply;
+  void Function(String id)? onWithdraw;
+  void syncApplications(List<Map<String, dynamic>> docs) {
+    final before = Map.of(status);
+    applied.clear(); status.clear(); visits.clear();
+    for (final a in docs) {
+      final String id = a['petId'];
+      if (!pets.any((p) => p.id == id)) continue;
+      applied[id] = a['reason'];
+      status[id] = a['status'];
+      if (a['visit'] != null) visits[id] = a['visit'];
+      if (before[id] != null && before[id] != status[id]) _notice(id, 'application is now ${status[id]}');
+    }
+    _commit();
+  }
   Map<String, String>? user, _profile;
 
   Future<void> load() async {
@@ -212,8 +227,13 @@ class Store extends ChangeNotifier {
   void deleteAccount() { _clear(); user = _profile = null; _commit(); }
   void finishOnboarding() { onboarded = true; _commit(); }
   void toggleSaved(String id) { if (!saved.remove(id)) saved.add(id); _commit(); }
-  void apply(String id, String reason) { applied.putIfAbsent(id, () => reason); _commit(); }
-  void withdraw(String id) { applied.remove(id); status.remove(id); visits.remove(id); _commit(); }
+  void apply(String id, String reason) {
+    if (applied.containsKey(id)) return;
+    applied[id] = reason;
+    _commit();
+    onApply?.call(id, reason);
+  }
+  void withdraw(String id) { onWithdraw?.call(id); applied.remove(id); status.remove(id); visits.remove(id); _commit(); }
   void setAnswers(Answers a) { answers = a; _commit(); }
 }
 

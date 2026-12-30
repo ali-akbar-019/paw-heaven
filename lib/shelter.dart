@@ -4,22 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'data.dart';
 import 'screens.dart';
+import 'cloud.dart';
 import 'messages.dart';
 
 class Shelter extends StatelessWidget {
   const Shelter({super.key});
-
-  Future<void> book(BuildContext context, String id) async {
-    final now = DateTime.now();
-    final day = await showDatePicker(context: context, firstDate: now, lastDate: now.add(const Duration(days: 60)), initialDate: now.add(const Duration(days: 1)));
-    if (day == null || !context.mounted) return;
-    final t = await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 11, minute: 0));
-    if (t == null || !context.mounted) return;
-    final slot = '${day.day}/${day.month}/${day.year} at ${t.hour}:${t.minute.toString().padLeft(2, '0')}';
-    if (!store.book(id, slot)) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Tx('That time is already booked.')));
-    }
-  }
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
@@ -30,28 +19,7 @@ class Shelter extends StatelessWidget {
           body: ListenableBuilder(
             listenable: store,
             builder: (context, _) => TabBarView(children: [
-              ListView(padding: const EdgeInsets.all(16), children: [
-                if (store.applied.isEmpty) const Tx('No applications yet.'),
-                for (final e in store.applied.entries)
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('${store.pet(e.key).name} · ${store.statusOf(e.key)}', style: Theme.of(context).textTheme.titleMedium),
-                        Text('${store.user?['name'] ?? 'Applicant'}: ${e.value}'),
-                        if (store.visits[e.key] != null) Text('Visit: ${store.visits[e.key]}'),
-                        Wrap(spacing: 8, children: [
-                          if (store.nextStatus(e.key) != null)
-                            FilledButton.tonal(onPressed: () => store.setStatus(e.key, store.nextStatus(e.key)!), child: Text('Mark ${store.nextStatus(e.key)}')),
-                          if (!store.closed(e.key)) ...[
-                            TextButton(onPressed: () => book(context, e.key), child: const Tx('Book visit')),
-                            TextButton(onPressed: () => store.setStatus(e.key, 'Rejected'), child: const Tx('Reject')),
-                          ],
-                        ]),
-                      ]),
-                    ),
-                  ),
-              ]),
+              const CloudInbox(),
               ListView(children: [
                 for (final p in store.pets)
                   ListTile(

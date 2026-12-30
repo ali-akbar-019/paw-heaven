@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'data.dart';
+import 'cloud.dart';
 import 'screens.dart';
 
 const forest = Color(0xFF354B3B), ivory = Color(0xFFF4F0E8), sand = Color(0xFFD6B99B), terracotta = Color(0xFFC77C61);
@@ -21,6 +22,7 @@ ThemeData theme(Brightness b) {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await store.load();
+  await startCloud();
   runApp(ListenableBuilder(
     listenable: store,
     builder: (_, __) => MaterialApp(

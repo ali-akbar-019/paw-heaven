@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function staff() {
+      return request.auth != null && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+    function step(a, b) {
+      return (a == 'Submitted' && b == 'Under review') || (a == 'Under review' && b == 'Shortlisted')
+        || (a == 'Shortlisted' && b == 'Approved') || (a == 'Approved' && b == 'Completed')
+        || (b == 'Rejected' && a != 'Completed' && a != 'Rejected');
+    }
+    match /applications/{id} {
+      allow read: if staff() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.petId
+        && request.resource.data.status == 'Submitted';
+      allow update: if staff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'visit'])
+        && (request.resource.data.status == resource.data.status || step(resource.data.status, request.resource.data.status));
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}
