@@ -3,7 +3,6 @@ import 'data.dart';
 import 'dart:convert';
 import 'extras.dart';
 import 'lang.dart';
-import 'main.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'account.dart';
 import 'filters.dart';
