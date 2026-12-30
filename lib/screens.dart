@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
+import 'dart:convert';
+import 'extras.dart';
 import 'lang.dart';
 import 'main.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -87,7 +89,7 @@ class _ShellState extends State<Shell> {
               for (final p in found) PetTile(p),
             ]),
             page('Saved', [if (saved.isEmpty) const EmptyArt('Tap the heart on a pet to save it.'), if (saved.length > 1)
-              OutlinedButton(onPressed: () => open(context, Compare(saved.take(3).toList())), child: const Text('Compare first 3 saved')),
+              OutlinedButton(onPressed: () => pickAndCompare(context, saved), child: const Text('Compare pets')),
               for (final p in saved) PetTile(p)]),
             page('My applications', [
               if (applications.isEmpty) const EmptyArt('No applications yet.'),
@@ -124,7 +126,7 @@ class PetTile extends StatelessWidget {
     final m = store.answers == null ? null : match(p, store.answers!);
     return Card(
       child: ListTile(
-        leading: const CircleAvatar(backgroundColor: sand, child: Icon(Icons.pets, color: forest)),
+        leading: PetAvatar(p.id),
         title: Text('${p.name} · ${p.age}'),
         subtitle: Text('${p.breed}, ${p.city}${m == null ? '' : '\n${m.score}% match${m.blockers.isEmpty ? '' : ' · check concerns'}'}'),
         trailing: IconButton(tooltip: 'Save', icon: Icon(store.saved.contains(p.id) ? Icons.favorite : Icons.favorite_border), onPressed: () { if (signedIn(context)) store.toggleSaved(p.id); }),
@@ -147,6 +149,7 @@ class Details extends StatelessWidget {
           return Scaffold(
             appBar: AppBar(title: Text(p.name)),
             body: ListView(padding: const EdgeInsets.all(22), children: [
+              if (store.photos[p.id] != null) Image.memory(base64Decode(store.photos[p.id]!), height: 240, fit: BoxFit.cover),
               Text(p.story, style: title),
               Text('${p.species} · ${p.breed} · ${p.size} · ${p.city}'),
               const SizedBox(height: 16),

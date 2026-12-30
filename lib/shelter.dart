@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'data.dart';
 import 'screens.dart';
 import 'messages.dart';
@@ -74,6 +76,7 @@ class PetForm extends StatefulWidget {
 
 class _PetFormState extends State<PetForm> {
   final form = GlobalKey<FormState>();
+  String? photo;
   late String shelter = store.links[widget.pet?.id] ?? 'Unassigned';
   late final Map<String, dynamic> d = widget.pet?.toJson() ??
       {'id': DateTime.now().millisecondsSinceEpoch.toString(), 'species': 'Dog', 'age': 'Adult', 'size': 'Medium', 'energy': 1, 'flat': false};
@@ -105,6 +108,16 @@ class _PetFormState extends State<PetForm> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(22),
             child: Column(children: [
+              OutlinedButton.icon(
+                icon: const Icon(Icons.photo),
+                label: Text(photo == null ? 'Choose photo' : 'Photo selected'),
+                onPressed: () async {
+                  final file = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 600, imageQuality: 70);
+                  if (file == null) return;
+                  final bytes = await file.readAsBytes();
+                  if (mounted) setState(() => photo = base64Encode(bytes));
+                },
+              ),
               text('name', 'Name'),
               text('breed', 'Breed'),
               text('city', 'City'),
@@ -128,6 +141,7 @@ class _PetFormState extends State<PetForm> {
                   if (!form.currentState!.validate()) return;
                   form.currentState!.save();
                   store.savePet(Pet.fromJson(d));
+                  if (photo != null) store.setPhoto(d['id'], photo!);
                   if (shelter != 'Unassigned' || store.links.containsKey(d['id'])) store.link(d['id'], shelter);
                   Navigator.pop(context);
                 },

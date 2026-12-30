@@ -83,7 +83,10 @@ class Store extends ChangeNotifier {
   }
   bool dark = false, alerts = true, urdu = false;
   final links = <String, String>{'1': 'Sunny Paws (demo)', '4': 'Sunny Paws (demo)', '3': 'Little Tails (demo)', '6': 'Little Tails (demo)'};
-  final decisions = <String, String>{};
+  final decisions = <String, String>{}, photos = <String, String>{};
+  void setPhoto(String id, String base64) { photos[id] = base64; _commit(); }
+  bool passwordOk(String email, String hash) =>
+      user != null || _profile?['email'] != email || _profile?['hash'] == null || _profile?['hash'] == hash;
   void link(String pet, String shelter) { links[pet] = shelter; _commit(); }
   void decide(String id, String v) { decisions[id] = v; _commit(); }
   void _notice(String id, String text) { if (alerts) notices.add('${pet(id).name}: $text'); }
@@ -148,6 +151,7 @@ class Store extends ChangeNotifier {
     notices.addAll(_prefs.getStringList('notices') ?? []);
     dark = _prefs.getBool('dark') ?? false;
     urdu = _prefs.getBool('urdu') ?? false;
+    photos.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('photos') ?? '{}')));
     links.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('links') ?? '{}')));
     decisions.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('decisions') ?? '{}')));
     alerts = _prefs.getBool('alerts') ?? true;
@@ -181,6 +185,7 @@ class Store extends ChangeNotifier {
     _prefs.setString('stories', jsonEncode(stories));
     _prefs.setBool('dark', dark);
     _prefs.setBool('urdu', urdu);
+    _prefs.setString('photos', jsonEncode(photos));
     _prefs.setString('links', jsonEncode(links));
     _prefs.setString('decisions', jsonEncode(decisions));
     _prefs.setBool('alerts', alerts);
