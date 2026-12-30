@@ -1,3 +1,4 @@
+import 'lang.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
 
@@ -42,7 +43,7 @@ Future<void> showFilters(BuildContext context, Filters f, VoidCallback changed) 
                     changed();
                   }),
               ]),
-              TextButton(onPressed: () { set(f.on.clear); changed(); }, child: const Text('Reset')),
+              TextButton(onPressed: () { set(f.on.clear); changed(); }, child: const Tx('Reset')),
             ]),
           ),
         ),
@@ -65,7 +66,7 @@ class Compare extends StatelessWidget {
       'Apartment': (p) => known(p.flat),
     };
     return Scaffold(
-      appBar: AppBar(title: const Text('Compare')),
+      appBar: AppBar(title: const Tx('Compare')),
       body: SingleChildScrollView(
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,

@@ -1,3 +1,4 @@
+import 'lang.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'screens.dart';
@@ -40,7 +41,7 @@ class _SimpleFormState extends State<SimpleForm> {
                   widget.onSave(data);
                   Navigator.pop(context);
                 },
-                child: const Text('Save'),
+                child: const Tx('Save'),
               ),
             ]),
           ),
@@ -52,7 +53,7 @@ class Directory extends StatelessWidget {
   const Directory({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Shelters and stories')),
+        appBar: AppBar(title: const Tx('Shelters and stories')),
         body: ListenableBuilder(
           listenable: store,
           builder: (context, _) => ListView(padding: const EdgeInsets.all(16), children: [
@@ -60,13 +61,13 @@ class Directory extends StatelessWidget {
               Card(child: ListTile(title: Text('${s['Name']} · ${s['City']}'), subtitle: Text('${s['About']}\n${s['state']}'))),
             OutlinedButton(
               onPressed: () => open(context, SimpleForm('Register a shelter', const ['Name', 'City', 'About'], (d) => store.addShelter(d))),
-              child: const Text('Register a shelter'),
+              child: const Tx('Register a shelter'),
             ),
-            Padding(padding: const EdgeInsets.symmetric(vertical: 16), child: Text('Adoption stories', style: title)),
+            Padding(padding: const EdgeInsets.symmetric(vertical: 16), child: Tx('Adoption stories', style: title)),
             for (final s in store.stories.reversed) Card(child: ListTile(title: Text(s['Title']!), subtitle: Text(s['Your story']!))),
             OutlinedButton(
               onPressed: () => open(context, SimpleForm('Share a story', const ['Title', 'Your story'], (d) => store.addStory(d))),
-              child: const Text('Share your story'),
+              child: const Tx('Share your story'),
             ),
           ]),
         ),
@@ -77,7 +78,7 @@ class Admin extends StatelessWidget {
   const Admin({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Admin (demo mode)')),
+        appBar: AppBar(title: const Tx('Admin (demo mode)')),
         body: ListenableBuilder(
           listenable: store,
           builder: (context, _) => ListView(padding: const EdgeInsets.all(16), children: [

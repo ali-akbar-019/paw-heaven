@@ -1,3 +1,4 @@
+import 'lang.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'screens.dart';
@@ -15,19 +16,19 @@ class MyPets extends StatelessWidget {
   const MyPets({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('My adopted pets')),
+        appBar: AppBar(title: const Tx('My adopted pets')),
         body: ListenableBuilder(
           listenable: store,
           builder: (context, _) {
             final mine = store.pets.where((p) => store.status[p.id] == 'Completed').toList();
-            if (mine.isEmpty) return const Center(child: Padding(padding: EdgeInsets.all(32), child: Text('No adopted pets yet. A pet appears here once its adoption is completed.')));
+            if (mine.isEmpty) return const Center(child: Padding(padding: EdgeInsets.all(32), child: Tx('No adopted pets yet. A pet appears here once its adoption is completed.')));
             return ListView(padding: const EdgeInsets.all(16), children: [
               for (final p in mine)
                 Card(
                   child: ListTile(
                     leading: const Icon(Icons.pets),
                     title: Text(p.name),
-                    subtitle: const Text('Health records and reminders'),
+                    subtitle: const Tx('Health records and reminders'),
                     onTap: () => open(context, Health(p)),
                   ),
                 ),
@@ -49,14 +50,14 @@ class Health extends StatelessWidget {
           builder: (context, _) {
             final list = store.records.where((r) => r['pet'] == p.id).toList().reversed.toList();
             return ListView(padding: const EdgeInsets.all(16), children: [
-              const Text('Entered by you, not verified by a vet. Reminders show here only; the phone will not notify you.'),
-              if (list.isEmpty) const Padding(padding: EdgeInsets.all(24), child: Text('No records yet.')),
+              const Tx('Entered by you, not verified by a vet. Reminders show here only; the phone will not notify you.'),
+              if (list.isEmpty) const Padding(padding: EdgeInsets.all(24), child: Tx('No records yet.')),
               for (final r in list)
                 Card(
                   child: ListTile(
                     title: Text('${r['type']} · ${day(r['date']!)}'),
                     subtitle: Text('${r['note']}${r['due'] == null ? '' : '\n${dueText(r['due']!)}'}'),
-                    trailing: r['due'] == null ? null : TextButton(onPressed: () => store.clearDue(r), child: const Text('Done')),
+                    trailing: r['due'] == null ? null : TextButton(onPressed: () => store.clearDue(r), child: const Tx('Done')),
                   ),
                 ),
             ]);
@@ -80,7 +81,7 @@ class _AddRecordState extends State<AddRecord> {
   void dispose() { note.dispose(); super.dispose(); }
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Add record')),
+        appBar: AppBar(title: const Tx('Add record')),
         body: ListView(padding: const EdgeInsets.all(22), children: [
           DropdownButton<String>(
             value: type,
@@ -104,7 +105,7 @@ class _AddRecordState extends State<AddRecord> {
                     store.addRecord({'pet': widget.petId, 'type': type, 'note': note.text.trim(), 'date': DateTime.now().toIso8601String(), if (due != null) 'due': due!.toIso8601String()});
                     Navigator.pop(context);
                   },
-            child: const Text('Save record'),
+            child: const Tx('Save record'),
           ),
         ]),
       );

@@ -1,3 +1,4 @@
+import 'lang.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'screens.dart';
@@ -13,24 +14,24 @@ class Community extends StatelessWidget {
   const Community({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Community')),
+        appBar: AppBar(title: const Tx('Community')),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () { if (signedIn(context)) open(context, const Report()); },
-          label: const Text('New report'),
+          label: const Tx('New report'),
         ),
         body: ListenableBuilder(
           listenable: store,
           builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 90), children: [
-            const Text('Reports stay on this phone and reach no rescuer. In an emergency, contact a vet or rescue service directly.'),
+            const Tx('Reports stay on this phone and reach no rescuer. In an emergency, contact a vet or rescue service directly.'),
             for (final r in store.reports.reversed)
               Card(
                 child: ListTile(
                   title: Text('${r['kind']}: ${r['details']}'),
                   subtitle: Text('${r['place']} · ${r['contact']}${r['closed'] == null ? '' : ' · Resolved'}'),
-                  trailing: r['closed'] != null ? null : TextButton(onPressed: () => store.closeReport(r), child: const Text('Resolve')),
+                  trailing: r['closed'] != null ? null : TextButton(onPressed: () => store.closeReport(r), child: const Tx('Resolve')),
                 ),
               ),
-            Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text('Volunteer and foster', style: title)),
+            Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Tx('Volunteer and foster', style: title)),
             for (final o in openings.entries)
               ListTile(
                 title: Text(o.value),
@@ -62,7 +63,7 @@ class _ReportState extends State<Report> {
       );
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('New report')),
+        appBar: AppBar(title: const Tx('New report')),
         body: Form(
           key: form,
           child: SingleChildScrollView(
@@ -85,7 +86,7 @@ class _ReportState extends State<Report> {
                   store.addReport(data);
                   Navigator.pop(context);
                 },
-                child: const Text('Save report'),
+                child: const Tx('Save report'),
               ),
             ]),
           ),

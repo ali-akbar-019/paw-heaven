@@ -1,3 +1,4 @@
+import 'lang.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,7 +17,7 @@ class Shelter extends StatelessWidget {
     if (t == null || !context.mounted) return;
     final slot = '${day.day}/${day.month}/${day.year} at ${t.hour}:${t.minute.toString().padLeft(2, '0')}';
     if (!store.book(id, slot)) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('That time is already booked.')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Tx('That time is already booked.')));
     }
   }
 
@@ -24,13 +25,13 @@ class Shelter extends StatelessWidget {
   Widget build(BuildContext context) => DefaultTabController(
         length: 3,
         child: Scaffold(
-          appBar: AppBar(title: const Text('Shelter (demo mode)'), bottom: const TabBar(tabs: [Tab(text: 'Applications'), Tab(text: 'Listings'), Tab(text: 'Messages')])),
+          appBar: AppBar(title: const Tx('Shelter (demo mode)'), bottom: const TabBar(tabs: [Tab(text: 'Applications'), Tab(text: 'Listings'), Tab(text: 'Messages')])),
           floatingActionButton: FloatingActionButton(onPressed: () => open(context, const PetForm()), tooltip: 'Add pet', child: const Icon(Icons.add)),
           body: ListenableBuilder(
             listenable: store,
             builder: (context, _) => TabBarView(children: [
               ListView(padding: const EdgeInsets.all(16), children: [
-                if (store.applied.isEmpty) const Text('No applications yet.'),
+                if (store.applied.isEmpty) const Tx('No applications yet.'),
                 for (final e in store.applied.entries)
                   Card(
                     child: Padding(
@@ -43,8 +44,8 @@ class Shelter extends StatelessWidget {
                           if (store.nextStatus(e.key) != null)
                             FilledButton.tonal(onPressed: () => store.setStatus(e.key, store.nextStatus(e.key)!), child: Text('Mark ${store.nextStatus(e.key)}')),
                           if (!store.closed(e.key)) ...[
-                            TextButton(onPressed: () => book(context, e.key), child: const Text('Book visit')),
-                            TextButton(onPressed: () => store.setStatus(e.key, 'Rejected'), child: const Text('Reject')),
+                            TextButton(onPressed: () => book(context, e.key), child: const Tx('Book visit')),
+                            TextButton(onPressed: () => store.setStatus(e.key, 'Rejected'), child: const Tx('Reject')),
                           ],
                         ]),
                       ]),
@@ -145,7 +146,7 @@ class _PetFormState extends State<PetForm> {
                   if (shelter != 'Unassigned' || store.links.containsKey(d['id'])) store.link(d['id'], shelter);
                   Navigator.pop(context);
                 },
-                child: const Text('Save listing'),
+                child: const Tx('Save listing'),
               ),
             ]),
           ),

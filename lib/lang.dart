@@ -1,6 +1,70 @@
+import 'package:flutter/material.dart';
 import 'data.dart';
 
 const _urdu = {
+  'Activity level': 'سرگرمی کی سطح',
+  'Add record': 'ریکارڈ شامل کریں',
+  'Admin (demo mode)': 'ایڈمن (ڈیمو)',
+  'Adoption stories': 'گود لینے کی کہانیاں',
+  'Ask about this pet': 'اس جانور کے بارے میں پوچھیں',
+  'Book visit': 'ملاقات طے کریں',
+  'Cancel': 'منسوخ',
+  'Choose 2 or 3 pets': 'دو یا تین جانور چنیں',
+  'Clear all': 'سب صاف کریں',
+  'Community': 'کمیونٹی',
+  'Compare pets': 'جانوروں کا موازنہ',
+  'Compare': 'موازنہ',
+  'Create profile': 'پروفائل بنائیں',
+  'Dark mode': 'ڈارک موڈ',
+  'Delete account': 'اکاؤنٹ حذف کریں',
+  'Delete profile and all data?': 'پروفائل اور تمام ڈیٹا حذف کریں؟',
+  'Delete': 'حذف کریں',
+  'Demo listings. These are not real animals.': 'یہ نمونہ فہرست ہے۔ یہ اصلی جانور نہیں۔',
+  'Demo profile, kept only on this phone.': 'نمونہ پروفائل، صرف اسی فون پر محفوظ ہے۔',
+  'Done': 'مکمل',
+  'Edit profile': 'پروفائل میں ترمیم',
+  'Enter': 'داخل ہوں',
+  'Entered by you, not verified by a vet. Reminders show here only; the phone will not notify you.': 'یہ معلومات آپ نے درج کی ہیں، ڈاکٹر نے تصدیق نہیں کی۔ یاددہانی صرف یہاں نظر آئے گی، فون اطلاع نہیں دے گا۔',
+  'Health records and reminders': 'صحت کا ریکارڈ اور یاددہانی',
+  'I accept the responsibility of long-term care': 'میں طویل مدتی دیکھ بھال کی ذمہ داری قبول کرتا/کرتی ہوں',
+  'In-app notifications': 'ایپ کے اندر اطلاعات',
+  'Log out': 'لاگ آؤٹ',
+  'My adopted pets': 'میرے گود لیے جانور',
+  'New report': 'نئی رپورٹ',
+  'No adopted pets yet. A pet appears here once its adoption is completed.': 'ابھی کوئی گود لیا جانور نہیں۔ گود لینے کا عمل مکمل ہونے پر یہاں نظر آئے گا۔',
+  'No applications yet.': 'ابھی کوئی درخواست نہیں۔',
+  'No messages yet. Use "Ask about this pet" on a pet page.': 'ابھی کوئی پیغام نہیں۔ جانور کے صفحے سے سوال پوچھیں۔',
+  'No records yet.': 'ابھی کوئی ریکارڈ نہیں۔',
+  'Nothing new.': 'کوئی نئی اطلاع نہیں۔',
+  'Notifications': 'اطلاعات',
+  'Open admin demo mode': 'ایڈمن ڈیمو کھولیں',
+  'Open shelter demo mode': 'شیلٹر ڈیمو کھولیں',
+  'Privacy': 'رازداری',
+  'Register a shelter': 'شیلٹر رجسٹر کریں',
+  'Reject': 'مسترد کریں',
+  'Reports stay on this phone and reach no rescuer. In an emergency, contact a vet or rescue service directly.': 'رپورٹ صرف اسی فون پر رہتی ہے اور کسی امدادی کارکن تک نہیں پہنچتی۔ ہنگامی صورت میں خود ڈاکٹر یا ریسکیو سروس سے رابطہ کریں۔',
+  'Reset': 'دوبارہ ترتیب',
+  'Resolve': 'حل شدہ',
+  'Save application': 'درخواست محفوظ کریں',
+  'Save listing': 'اندراج محفوظ کریں',
+  'Save profile': 'پروفائل محفوظ کریں',
+  'Save record': 'ریکارڈ محفوظ کریں',
+  'Save report': 'رپورٹ محفوظ کریں',
+  'Save': 'محفوظ کریں',
+  'Settings': 'ترتیبات',
+  'Share your story': 'اپنی کہانی سنائیں',
+  'Shelter (demo mode)': 'شیلٹر (ڈیمو)',
+  'Shelters and stories': 'شیلٹر اور کہانیاں',
+  'Show matches': 'مناسب جانور دکھائیں',
+  'Staff PIN (demo: 2468)': 'عملے کا پن (ڈیمو: 2468)',
+  'That time is already booked.': 'یہ وقت پہلے سے طے ہے۔',
+  'Volunteer and foster': 'رضاکارانہ خدمت اور عارضی پرورش',
+  'Withdraw': 'واپس لیں',
+  'Wrong password for this profile.': 'اس پروفائل کا پاس ورڈ غلط ہے۔',
+  'You are browsing as a guest.': 'آپ بطور مہمان دیکھ رہے ہیں۔',
+  'Your data stays on this phone. Deleting your profile removes your applications, messages, saved pets and health records.': 'آپ کا ڈیٹا اسی فون پر رہتا ہے۔ پروفائل حذف کرنے سے درخواستیں، پیغامات، محفوظ جانور اور صحت کا ریکارڈ ختم ہو جاتا ہے۔',
+  'Your lifestyle': 'آپ کا طرزِ زندگی',
+  'Your profile': 'آپ کی پروفائل',
   'Find your companion.': 'اپنا ساتھی تلاش کریں۔',
   'Give them a second chance.': 'انہیں دوسرا موقع دیں۔',
   'Build a lifetime of memories.': 'زندگی بھر کی یادیں بنائیں۔',
@@ -18,3 +82,12 @@ const _urdu = {
 
 /// Text without an Urdu entry stays in English.
 String tr(String s) => store.urdu ? _urdu[s] ?? s : s;
+
+/// Translated text that can be used inside const widgets.
+class Tx extends StatelessWidget {
+  const Tx(this.text, {super.key, this.style});
+  final String text;
+  final TextStyle? style;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(listenable: store, builder: (_, __) => Text(tr(text), style: style));
+}

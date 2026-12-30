@@ -73,7 +73,7 @@ class _ShellState extends State<Shell> {
           final applications = store.pets.where((p) => store.applied.containsKey(p.id)).toList();
           final pages = [
             page('A home for every paw.', [
-              const Text('Demo listings. These are not real animals.'),
+              const Tx('Demo listings. These are not real animals.'),
               TextField(onChanged: (v) => setState(() => query = v), decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Name, breed or city')),
               Wrap(spacing: 8, children: [
                 for (final s in ['All', 'Dog', 'Cat', 'Rabbit', 'Bird'])
@@ -89,7 +89,7 @@ class _ShellState extends State<Shell> {
               for (final p in found) PetTile(p),
             ]),
             page('Saved', [if (saved.isEmpty) const EmptyArt('Tap the heart on a pet to save it.'), if (saved.length > 1)
-              OutlinedButton(onPressed: () => pickAndCompare(context, saved), child: const Text('Compare pets')),
+              OutlinedButton(onPressed: () => pickAndCompare(context, saved), child: const Tx('Compare pets')),
               for (final p in saved) PetTile(p)]),
             page('My applications', [
               if (applications.isEmpty) const EmptyArt('No applications yet.'),
@@ -97,7 +97,7 @@ class _ShellState extends State<Shell> {
                 PetTile(p),
                 Row(children: [
                   Expanded(child: Text('${store.statusOf(p.id)}${store.visits[p.id] == null ? '' : ' · Visit ${store.visits[p.id]}'}')),
-                  if (!store.closed(p.id)) TextButton(onPressed: () => store.withdraw(p.id), child: const Text('Withdraw')),
+                  if (!store.closed(p.id)) TextButton(onPressed: () => store.withdraw(p.id), child: const Tx('Withdraw')),
                 ]),
               ],
             ]),
@@ -156,7 +156,7 @@ class Details extends StatelessWidget {
               if (store.links[p.id] != null) ListTile(leading: const Icon(Icons.home_work_outlined), title: Text(store.links[p.id]!)),
               Text('Vaccinated: ${known(p.vaccinated)}\nGood with children: ${known(p.kids)}\nGood with pets: ${known(p.pets)}\nApartment suitable: ${known(p.flat)}'),
               const SizedBox(height: 16),
-              OutlinedButton(onPressed: () { if (signedIn(context)) open(context, Chat(p.id)); }, child: const Text('Ask about this pet')),
+              OutlinedButton(onPressed: () { if (signedIn(context)) open(context, Chat(p.id)); }, child: const Tx('Ask about this pet')),
               if (m != null) Text('${m.score}% match (guidance only)\n${m.blockers.isEmpty ? 'No major concerns found.' : m.blockers.join('\n')}'),
             ]),
             bottomNavigationBar: SafeArea(
@@ -197,12 +197,12 @@ class _ApplyState extends State<Apply> {
           choose(home, ['Apartment', 'House with yard', 'House without yard'], (v) => home = v),
           choose(experience, ['First pet', 'Had pets before', 'Have pets now'], (v) => experience = v),
           TextField(controller: reason, maxLines: 4, onChanged: (_) => setState(() {}), decoration: const InputDecoration(labelText: 'Why do you want to adopt?')),
-          CheckboxListTile(value: agreed, onChanged: (v) => setState(() => agreed = v!), title: const Text('I accept the responsibility of long-term care')),
+          CheckboxListTile(value: agreed, onChanged: (v) => setState(() => agreed = v!), title: const Tx('I accept the responsibility of long-term care')),
           FilledButton(
               onPressed: agreed && reason.text.trim().isNotEmpty
                   ? () { store.apply(widget.p.id, '$home · $experience\n${reason.text.trim()}'); Navigator.pop(context); }
                   : null,
-              child: const Text('Save application')),
+              child: const Tx('Save application')),
         ]),
       );
 }
@@ -215,10 +215,10 @@ class Quiz extends StatefulWidget {
 
 class _QuizState extends State<Quiz> {
   final a = store.answers == null ? Answers() : Answers.fromJson(store.answers!.toJson());
-  Widget q(String text, bool v, void Function(bool) set) => SwitchListTile(title: Text(text), value: v, onChanged: (x) => setState(() => set(x)));
+  Widget q(String text, bool v, void Function(bool) set) => SwitchListTile(title: Text(tr(text)), value: v, onChanged: (x) => setState(() => set(x)));
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Your lifestyle')),
+        appBar: AppBar(title: const Tx('Your lifestyle')),
         body: ListView(padding: const EdgeInsets.all(22), children: [
           q('I live in an apartment', a.flat, (v) => a.flat = v),
           q('Children live with me', a.kids, (v) => a.kids = v),
@@ -226,9 +226,9 @@ class _QuizState extends State<Quiz> {
           q('I have owned a pet before', a.experienced, (v) => a.experienced = v),
           q('I am away more than 8 hours a day', a.longHours, (v) => a.longHours = v),
           q('My pet budget is tight', a.lowBudget, (v) => a.lowBudget = v),
-          const Text('Activity level'),
+          const Tx('Activity level'),
           Slider(value: a.energy.toDouble(), max: 2, divisions: 2, label: ['Calm', 'Moderate', 'Active'][a.energy], onChanged: (v) => setState(() => a.energy = v.round())),
-          FilledButton(onPressed: () { store.setAnswers(a); Navigator.pop(context); }, child: const Text('Show matches')),
+          FilledButton(onPressed: () { store.setAnswers(a); Navigator.pop(context); }, child: const Tx('Show matches')),
         ]),
       );
 }

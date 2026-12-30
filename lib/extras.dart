@@ -1,3 +1,4 @@
+import 'lang.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'data.dart';
@@ -26,7 +27,7 @@ Future<void> pickAndCompare(BuildContext context, List<Pet> saved) async {
     context: context,
     builder: (c) => StatefulBuilder(
       builder: (c, set) => AlertDialog(
-        title: const Text('Choose 2 or 3 pets'),
+        title: const Tx('Choose 2 or 3 pets'),
         content: Wrap(spacing: 8, children: [
           for (final p in saved)
             FilterChip(
@@ -41,7 +42,7 @@ Future<void> pickAndCompare(BuildContext context, List<Pet> saved) async {
               }),
             ),
         ]),
-        actions: [TextButton(onPressed: chosen.length < 2 ? null : () => Navigator.pop(c, true), child: const Text('Compare'))],
+        actions: [TextButton(onPressed: chosen.length < 2 ? null : () => Navigator.pop(c, true), child: const Tx('Compare'))],
       ),
     ),
   );
@@ -54,9 +55,9 @@ Future<void> staffOnly(BuildContext context, Widget page) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('Staff PIN (demo: 2468)'),
+      title: const Tx('Staff PIN (demo: 2468)'),
       content: TextField(obscureText: true, keyboardType: TextInputType.number, onChanged: (v) => pin = v),
-      actions: [TextButton(onPressed: () => Navigator.pop(c, pin == '2468'), child: const Text('Enter'))],
+      actions: [TextButton(onPressed: () => Navigator.pop(c, pin == '2468'), child: const Tx('Enter'))],
     ),
   );
   if (ok == true && context.mounted) open(context, page);

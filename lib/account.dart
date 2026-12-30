@@ -1,3 +1,4 @@
+import 'lang.dart';
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
@@ -37,13 +38,13 @@ class _SignInState extends State<SignIn> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Your profile')),
+        appBar: AppBar(title: const Tx('Your profile')),
         body: Form(
           key: form,
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(22),
             child: Column(children: [
-              const Text('Demo profile, kept only on this phone.'),
+              const Tx('Demo profile, kept only on this phone.'),
               field('name', 'Full name', (v) => v.isEmpty ? 'Enter your name' : null),
               field('email', 'Email', (v) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v) ? null : 'Enter a valid email'),
               field('phone', 'Phone (+923001234567)', (v) => RegExp(r'^\+923\d{9}$').hasMatch(v) ? null : 'Use +923XXXXXXXXX'),
@@ -63,14 +64,14 @@ class _SignInState extends State<SignIn> {
                   data['email'] = email;
                   final hash = sha256.convert(utf8.encode('$email:$password')).toString();
                   if (!store.passwordOk(email, hash)) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Wrong password for this profile.')));
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Tx('Wrong password for this profile.')));
                     return;
                   }
                   data['hash'] = hash;
                   store.signIn(data);
                   Navigator.pop(context);
                 },
-                child: const Text('Save profile'),
+                child: const Tx('Save profile'),
               ),
             ]),
           ),
@@ -84,33 +85,33 @@ class Profile extends StatelessWidget {
   Widget build(BuildContext context) {
     final u = store.user;
     return ListView(padding: const EdgeInsets.all(22), children: [
-      Text('Profile', style: title),
+      Tx('Profile', style: title),
       OutlinedButton(onPressed: () => open(context, const Notifications()), child: Text('Notifications (${store.notices.length})')),
-      OutlinedButton(onPressed: () => open(context, const Settings()), child: const Text('Settings')),
-      OutlinedButton(onPressed: () => open(context, const Directory()), child: const Text('Shelters and stories')),
-      TextButton(onPressed: () => staffOnly(context, const Admin()), child: const Text('Open admin demo mode')),
-      FilledButton.tonal(onPressed: () => open(context, const Community()), child: const Text('Community')),
-      FilledButton.tonal(onPressed: () => open(context, const MyPets()), child: const Text('My adopted pets')),
-      OutlinedButton(onPressed: () => staffOnly(context, const Shelter()), child: const Text('Open shelter demo mode')),
+      OutlinedButton(onPressed: () => open(context, const Settings()), child: const Tx('Settings')),
+      OutlinedButton(onPressed: () => open(context, const Directory()), child: const Tx('Shelters and stories')),
+      TextButton(onPressed: () => staffOnly(context, const Admin()), child: const Tx('Open admin demo mode')),
+      FilledButton.tonal(onPressed: () => open(context, const Community()), child: const Tx('Community')),
+      FilledButton.tonal(onPressed: () => open(context, const MyPets()), child: const Tx('My adopted pets')),
+      OutlinedButton(onPressed: () => staffOnly(context, const Shelter()), child: const Tx('Open shelter demo mode')),
       if (u == null) ...[
-        const Text('You are browsing as a guest.'),
-        FilledButton(onPressed: () => open(context, const SignIn()), child: const Text('Create profile')),
+        const Tx('You are browsing as a guest.'),
+        FilledButton(onPressed: () => open(context, const SignIn()), child: const Tx('Create profile')),
       ] else ...[
         ListTile(title: Text(u['name']!), subtitle: Text('${u['email']}\n${u['phone']}\n${u['city']}')),
-        OutlinedButton(onPressed: () => open(context, const SignIn()), child: const Text('Edit profile')),
-        TextButton(onPressed: store.signOut, child: const Text('Log out')),
+        OutlinedButton(onPressed: () => open(context, const SignIn()), child: const Tx('Edit profile')),
+        TextButton(onPressed: store.signOut, child: const Tx('Log out')),
         TextButton(
           onPressed: () async {
             final yes = await showDialog<bool>(
               context: context,
-              builder: (c) => AlertDialog(title: const Text('Delete profile and all data?'), actions: [
-                TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-                TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Delete')),
+              builder: (c) => AlertDialog(title: const Tx('Delete profile and all data?'), actions: [
+                TextButton(onPressed: () => Navigator.pop(c, false), child: const Tx('Cancel')),
+                TextButton(onPressed: () => Navigator.pop(c, true), child: const Tx('Delete')),
               ]),
             );
             if (yes == true) store.deleteAccount();
           },
-          child: const Text('Delete account'),
+          child: const Tx('Delete account'),
         ),
       ],
     ]);
