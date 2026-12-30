@@ -27,6 +27,12 @@ void shareUserData() {
   store.onShare = (name, id, data) => _db.collection(name).doc(id).set({...data}).catchError(_log);
   store.onRemove = (name, id) => _db.collection(name).doc(id).delete().catchError(_log);
 
+  store.onInterest = (opening, wanted) {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return;
+    final doc = _db.collection('requests').doc('${uid}_$opening');
+    (wanted ? doc.set({'uid': uid, 'opening': opening, 'name': store.user?['name'] ?? '', 'state': 'Pending'}) : doc.delete()).catchError(_log);
+  };
   FirebaseAuth.instance.authStateChanges().listen((u) async {
     ready = false;
     last = '';
@@ -39,6 +45,8 @@ void shareUserData() {
       _subs.add(_db.collection(name).snapshots().listen(
           (s) => store.syncShared(name, [for (final d in s.docs) Map<String, String>.from(d.data())]), onError: _log));
     }
+    _subs.add(_db.collection('requests').where('uid', isEqualTo: u.uid).snapshots().listen(
+        (s) => store.syncRequests([for (final d in s.docs) d.data()]), onError: _log));
     try {
       final doc = (await _db.collection('users').doc(u.uid).get()).data();
       if (doc != null) store.restorePrivate(doc);

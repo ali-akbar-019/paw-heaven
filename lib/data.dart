@@ -108,7 +108,7 @@ class Store extends ChangeNotifier {
   }
   void addReport(Map<String, String> r) { final m = {...r, 'id': _newId()}; reports.add(m); _commit(); _share('reports', m); }
   void closeReport(Map<String, String> r) { r['closed'] = 'yes'; _commit(); _share('reports', r); }
-  void toggleInterest(String id) { if (!interests.remove(id)) interests.add(id); decisions.remove(id); _commit(); }
+  void toggleInterest(String id) { if (!interests.remove(id)) interests.add(id); decisions.remove(id); _commit(); onInterest?.call(id, interests.contains(id)); }
   final records = <Map<String, String>>[];
   void addRecord(Map<String, String> r) { records.add(r); _commit(); }
   void clearDue(Map<String, String> r) { r.remove('due'); _commit(); }
@@ -145,6 +145,15 @@ class Store extends ChangeNotifier {
   VoidCallback? onCommit;
   void Function(String name, String id, Map<String, String> data)? onShare;
   void Function(String name, String id)? onRemove;
+  void Function(String opening, bool wanted)? onInterest;
+  void syncRequests(List<Map<String, dynamic>> docs) {
+    interests.clear(); decisions.clear();
+    for (final r in docs) {
+      interests.add(r['opening']);
+      if (r['state'] != 'Pending') decisions[r['opening']] = r['state'];
+    }
+    _commit();
+  }
   String _newId() => DateTime.now().microsecondsSinceEpoch.toString();
   void _share(String name, Map<String, String> m, [String? id]) {
     final key = id ?? m['id'];

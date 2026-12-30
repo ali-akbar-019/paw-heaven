@@ -27,6 +27,16 @@ service cloud.firestore {
       allow create: if request.auth != null && request.resource.data.state == 'Pending verification';
       allow update, delete: if staff();
     }
+    match /requests/{id} {
+      allow read: if staff() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.opening && request.resource.data.state == 'Pending';
+      allow update: if staff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']);
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+    match /slots/{id} {
+      allow read, write: if staff();
+    }
     match /pets/{id} {
       allow read: if true;
       allow write: if staff();

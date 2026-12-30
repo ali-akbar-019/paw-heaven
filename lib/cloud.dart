@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'data.dart';
 import 'cloud_share.dart';
 import 'cloud_user.dart';
+import 'cloud_requests.dart';
 import 'firebase_options.dart';
 
 FirebaseFirestore get _db => FirebaseFirestore.instance;
@@ -69,6 +70,9 @@ Future<void> cloudDelete() async {
     await d.reference.delete();
   }
   await _db.collection('users').doc(u.uid).delete();
+  for (final d in (await _db.collection('requests').where('uid', isEqualTo: u.uid).get()).docs) {
+    await d.reference.delete();
+  }
   await u.delete();
 }
 
@@ -83,7 +87,10 @@ class CloudInbox extends StatelessWidget {
     if (d == null || !context.mounted) return;
     final t = await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 11, minute: 0));
     if (t == null) return;
-    await doc.update({'visit': '${d.day}/${d.month}/${d.year} at ${t.hour}:${t.minute.toString().padLeft(2, '0')}'});
+    final ok = await bookSlot(doc, '${d.day}/${d.month}/${d.year} at ${t.hour}:${t.minute.toString().padLeft(2, '0')}');
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('That time is already booked.')));
+    }
   }
 
   @override
