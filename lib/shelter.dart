@@ -5,7 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'data.dart';
 import 'screens.dart';
 import 'cloud.dart';
-import 'messages.dart';
+import 'cloud_share.dart';
 
 class Shelter extends StatelessWidget {
   const Shelter({super.key});
@@ -29,7 +29,7 @@ class Shelter extends StatelessWidget {
                     trailing: Switch(value: !store.hidden.contains(p.id), onChanged: (_) => store.toggleHidden(p.id)),
                   ),
               ]),
-              ListView(children: threads(context, true)),
+              const CloudThreads(),
             ]),
           ),
         ),

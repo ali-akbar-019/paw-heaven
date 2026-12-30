@@ -84,7 +84,7 @@ class Store extends ChangeNotifier {
   bool dark = false, alerts = true, urdu = false;
   final links = <String, String>{'1': 'Sunny Paws (demo)', '4': 'Sunny Paws (demo)', '3': 'Little Tails (demo)', '6': 'Little Tails (demo)'};
   final decisions = <String, String>{}, photos = <String, String>{};
-  void setPhoto(String id, String base64) { photos[id] = base64; _commit(); }
+  void setPhoto(String id, String base64) { photos[id] = base64; _commit(); onPetChanged?.call(id); }
   bool passwordOk(String email, String hash) =>
       user != null || _profile?['email'] != email || _profile?['hash'] == null || _profile?['hash'] == hash;
   void link(String pet, String shelter) { links[pet] = shelter; _commit(); }
@@ -101,7 +101,11 @@ class Store extends ChangeNotifier {
   final reports = <Map<String, String>>[
     {'kind': 'Lost pet', 'details': 'Brown cat with a blue collar (demo)', 'place': 'G-9, Islamabad', 'contact': 'Demo contact'},
   ];
-  void send(String id, String m) { (chats[id] ??= []).add(m); if (m.startsWith('s:')) _notice(id, 'new message from the shelter'); _commit(); }
+  void send(String id, String m) {
+    (chats[id] ??= []).add(m);
+    _commit();
+    onSend?.call(id, m.substring(2));
+  }
   void addReport(Map<String, String> r) { reports.add(r); _commit(); }
   void closeReport(Map<String, String> r) { r['closed'] = 'yes'; _commit(); }
   void toggleInterest(String id) { if (!interests.remove(id)) interests.add(id); decisions.remove(id); _commit(); }
@@ -127,15 +131,37 @@ class Store extends ChangeNotifier {
     _commit();
     return true;
   }
-  void toggleHidden(String id) { if (!hidden.remove(id)) hidden.add(id); _commit(); }
+  void toggleHidden(String id) { if (!hidden.remove(id)) hidden.add(id); _commit(); onPetChanged?.call(id); }
   void savePet(Pet p) {
     final i = pets.indexWhere((x) => x.id == p.id);
     i < 0 ? pets.add(p) : pets[i] = p;
     _commit();
+    onPetChanged?.call(p.id);
   }
   bool onboarded = false;
   void Function(String id, String reason)? onApply;
-  void Function(String id)? onWithdraw;
+  void Function(String id)? onWithdraw, onPetChanged;
+  void Function(String id, String text)? onSend;
+  void syncPets(List<Map<String, dynamic>> docs) {
+    for (final j in docs) {
+      final p = Pet.fromJson(j);
+      final i = pets.indexWhere((x) => x.id == p.id);
+      i < 0 ? pets.add(p) : pets[i] = p;
+      j['hidden'] == true ? hidden.add(p.id) : hidden.remove(p.id);
+      if (j['photo'] != null) photos[p.id] = j['photo'];
+    }
+    _commit();
+  }
+  void syncChats(Map<String, List<String>> incoming) {
+    for (final e in incoming.entries) {
+      final old = chats[e.key]?.length ?? 0;
+      if (e.value.length > old && e.value.last.startsWith('s:') && pets.any((p) => p.id == e.key)) {
+        _notice(e.key, 'new message from the shelter');
+      }
+    }
+    chats..clear()..addAll(incoming);
+    _commit();
+  }
   void syncApplications(List<Map<String, dynamic>> docs) {
     final before = Map.of(status);
     applied.clear(); status.clear(); visits.clear();

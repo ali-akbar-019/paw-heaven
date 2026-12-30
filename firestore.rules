@@ -9,6 +9,23 @@ service cloud.firestore {
         || (a == 'Shortlisted' && b == 'Approved') || (a == 'Approved' && b == 'Completed')
         || (b == 'Rejected' && a != 'Completed' && a != 'Rejected');
     }
+    match /pets/{id} {
+      allow read: if true;
+      allow write: if staff();
+    }
+    match /chats/{id} {
+      function mine() { return request.auth != null && resource.data.uid == request.auth.uid; }
+      function last() { return request.resource.data.messages[request.resource.data.messages.size() - 1].from; }
+      function sender() { return (staff() && last() == 's') || (!staff() && last() == 'a'); }
+      allow read: if staff() || mine();
+      allow create: if request.auth != null && id == request.auth.uid + '_' + request.resource.data.petId
+        && request.resource.data.uid == request.auth.uid && request.resource.data.messages.size() == 1 && last() == 'a';
+      allow update: if (staff() || mine()) && sender()
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.messages.size() == resource.data.messages.size() + 1
+        && request.resource.data.messages.hasAll(resource.data.messages);
+      allow delete: if mine();
+    }
     match /applications/{id} {
       allow read: if staff() || (request.auth != null && resource.data.uid == request.auth.uid);
       allow create: if request.auth != null && request.resource.data.uid == request.auth.uid

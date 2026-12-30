@@ -8,3 +8,5 @@
    flutterfire configure      (creates lib/firebase_options.dart; needs the Firebase CLI and `firebase login`)
 5. flutter run. Create the staff account in the app.
 6. Make it staff: in Firestore add collection `staff`, document ID = that user's UID (Authentication tab), any field.
+
+Updating from the earlier stage: paste firestore.rules into the Rules tab again and Publish.

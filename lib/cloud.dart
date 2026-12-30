@@ -4,11 +4,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
+import 'cloud_share.dart';
 import 'firebase_options.dart';
 
 FirebaseFirestore get _db => FirebaseFirestore.instance;
 CollectionReference<Map<String, dynamic>> get _apps => _db.collection('applications');
-StreamSubscription? _mine;
+StreamSubscription? _mine, _chats;
 
 Future<void> startCloud() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -21,11 +22,19 @@ Future<void> startCloud() async {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid != null) _apps.doc('${uid}_$id').delete();
   };
+  sharePets();
+  store.onSend = (id, text) {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid != null) postMessage(uid, id, 'a', text);
+  };
   FirebaseAuth.instance.authStateChanges().listen((u) {
     _mine?.cancel();
+    _chats?.cancel();
     if (u == null) return;
     _mine = _apps.where('uid', isEqualTo: u.uid).snapshots().listen(
         (s) => store.syncApplications([for (final d in s.docs) d.data()]));
+    _chats = chatDocs.where('uid', isEqualTo: u.uid).snapshots().listen(
+        (s) => store.syncChats({for (final d in s.docs) d.data()['petId'] as String: lines(d.data())}));
   });
 }
 
@@ -52,6 +61,9 @@ Future<void> cloudDelete() async {
   final u = FirebaseAuth.instance.currentUser;
   if (u == null) return;
   for (final d in (await _apps.where('uid', isEqualTo: u.uid).get()).docs) {
+    await d.reference.delete();
+  }
+  for (final d in (await chatDocs.where('uid', isEqualTo: u.uid).get()).docs) {
     await d.reference.delete();
   }
   await u.delete();
@@ -87,7 +99,15 @@ class CloudInbox extends StatelessWidget {
                   trailing: next[doc['status']] == null
                       ? null
                       : PopupMenuButton<String>(
-                          onSelected: (v) => v == 'visit' ? visit(context, doc.reference) : doc.reference.update({'status': v}),
+                          onSelected: (v) {
+                            if (v == 'visit') {
+                              visit(context, doc.reference);
+                              return;
+                            }
+                            doc.reference.update({'status': v});
+                            final String pet = doc['petId'];
+                            if (v == 'Completed' && !store.hidden.contains(pet)) store.toggleHidden(pet);
+                          },
                           itemBuilder: (_) => [
                             PopupMenuItem(value: next[doc['status']]!, child: Text('Mark ${next[doc['status']]}')),
                             const PopupMenuItem(value: 'visit', child: Text('Book visit')),
