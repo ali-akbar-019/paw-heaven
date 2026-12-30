@@ -1,3 +1,4 @@
+import 'ui.dart';
 import 'lang.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
@@ -28,7 +29,7 @@ class Community extends StatelessWidget {
                 child: ListTile(
                   title: Text('${r['kind']}: ${r['details']}'),
                   subtitle: Text('${r['place']} · ${r['contact']}${r['closed'] == null ? '' : ' · Resolved'}'),
-                  trailing: r['closed'] != null ? null : TextButton(onPressed: () => store.closeReport(r), child: const Tx('Resolve')),
+                  trailing: r['closed'] != null ? null : TextButton(onPressed: () async { if (await confirm(context, 'Mark this report as resolved?')) store.closeReport(r); }, child: const Tx('Resolve')),
                 ),
               ),
             Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Tx('Volunteer and foster', style: title)),
@@ -38,7 +39,11 @@ class Community extends StatelessWidget {
                 subtitle: store.interests.contains(o.key) ? Text(store.decisions[o.key] ?? 'Pending') : null,
                 trailing: FilledButton.tonal(
                   style: FilledButton.styleFrom(minimumSize: const Size(90, 40)),
-                  onPressed: () { if (signedIn(context)) store.toggleInterest(o.key); },
+                  onPressed: () async {
+                    if (!signedIn(context)) return;
+                    if (store.interests.contains(o.key) && !await confirm(context, 'Withdraw this request?')) return;
+                    store.toggleInterest(o.key);
+                  },
                   child: Text(store.interests.contains(o.key) ? 'Withdraw' : 'Apply'),
                 ),
               ),

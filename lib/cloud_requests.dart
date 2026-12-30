@@ -1,3 +1,4 @@
+import 'ui.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'community.dart';
@@ -28,7 +29,7 @@ class CloudRequests extends StatelessWidget {
                 subtitle: Text('${d['name']} · ${d['state']}'),
                 trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                   IconButton(tooltip: 'Approve', icon: const Icon(Icons.check), onPressed: () => d.reference.update({'state': 'Approved'})),
-                  IconButton(tooltip: 'Decline', icon: const Icon(Icons.close), onPressed: () => d.reference.update({'state': 'Declined'})),
+                  IconButton(tooltip: 'Decline', icon: const Icon(Icons.close), onPressed: () async { if (await confirm(context, 'Decline this request?')) d.reference.update({'state': 'Declined'}); }),
                 ]),
               ),
           ]);

@@ -1,3 +1,4 @@
+import 'ui.dart';
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -109,7 +110,9 @@ class CloudInbox extends StatelessWidget {
                   trailing: next[doc['status']] == null
                       ? null
                       : PopupMenuButton<String>(
-                          onSelected: (v) {
+                          onSelected: (v) async {
+                            if (v == 'Rejected' && !await confirm(context, 'Reject this application?')) return;
+                            if (!context.mounted) return;
                             if (v == 'visit') {
                               visit(context, doc.reference);
                               return;

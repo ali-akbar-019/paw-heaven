@@ -1,3 +1,4 @@
+import 'ui.dart';
 import 'lang.dart';
 import 'package:flutter/material.dart';
 import 'extras.dart';
@@ -43,6 +44,7 @@ class _SignInState extends State<SignIn> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(22),
             child: Column(children: [
+              Image.asset('assets/images/logo.png', height: 120),
               const Tx('Your account is created on first sign-in.'),
               field('name', 'Full name', (v) => v.isEmpty ? 'Enter your name' : null),
               field('email', 'Email', (v) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v) ? null : 'Enter a valid email'),
@@ -62,7 +64,7 @@ class _SignInState extends State<SignIn> {
                   final email = data['email']!.toLowerCase();
                   data['email'] = email;
                   data.remove('hash');
-                  final error = await cloudSignIn(email, password);
+                  final error = await busy(context, cloudSignIn(email, password));
                   if (!context.mounted) return;
                   if (error != null) {
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
@@ -99,7 +101,7 @@ class Profile extends StatelessWidget {
       ] else ...[
         ListTile(title: Text(u['name']!), subtitle: Text('${u['email']}\n${u['phone']}\n${u['city']}')),
         OutlinedButton(onPressed: () => open(context, const SignIn()), child: const Tx('Edit profile')),
-        TextButton(onPressed: () async { await cloudSignOut(); store.signOut(); }, child: const Tx('Log out')),
+        TextButton(onPressed: () async { if (await confirm(context, 'Log out?')) { await cloudSignOut(); store.signOut(); }; }, child: const Tx('Log out')),
         TextButton(
           onPressed: () async {
             final yes = await showDialog<bool>(
@@ -111,7 +113,7 @@ class Profile extends StatelessWidget {
             );
             if (yes != true) return;
             try {
-              await cloudDelete();
+              await busy(context, cloudDelete());
               store.deleteAccount();
             } catch (_) {
               if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not delete. Log in again and retry.')));

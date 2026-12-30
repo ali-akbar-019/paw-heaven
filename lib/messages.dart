@@ -1,10 +1,9 @@
-import 'lang.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'screens.dart';
 
 List<Widget> threads(BuildContext context, bool asShelter) => [
-      if (store.chats.isEmpty) const Padding(padding: EdgeInsets.all(16), child: Tx('No messages yet. Use "Ask about this pet" on a pet page.')),
+      if (store.chats.isEmpty) const EmptyArt('No messages yet. Use "Ask about this pet" on a pet page.', art: 'onboard_2'),
       for (final e in store.chats.entries)
         ListTile(
           leading: const Icon(Icons.chat_bubble_outline),

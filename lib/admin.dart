@@ -1,3 +1,4 @@
+import 'ui.dart';
 import 'lang.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
@@ -103,7 +104,7 @@ class Admin extends StatelessWidget {
             for (final r in store.reports)
               ListTile(
                 title: Text('${r['kind']}: ${r['details']}'),
-                trailing: IconButton(tooltip: 'Remove report', icon: const Icon(Icons.delete_outline), onPressed: () => store.removeReport(r)),
+                trailing: IconButton(tooltip: 'Remove report', icon: const Icon(Icons.delete_outline), onPressed: () async { if (await confirm(context, 'Remove this report?')) store.removeReport(r); }),
               ),
           ]),
         ),

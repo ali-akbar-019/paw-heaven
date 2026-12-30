@@ -21,7 +21,7 @@ class MyPets extends StatelessWidget {
           listenable: store,
           builder: (context, _) {
             final mine = store.pets.where((p) => store.status[p.id] == 'Completed').toList();
-            if (mine.isEmpty) return const Center(child: Padding(padding: EdgeInsets.all(32), child: Tx('No adopted pets yet. A pet appears here once its adoption is completed.')));
+            if (mine.isEmpty) return const EmptyArt('No adopted pets yet. A pet appears here once its adoption is completed.', art: 'onboard_3');
             return ListView(padding: const EdgeInsets.all(16), children: [
               for (final p in mine)
                 Card(
@@ -51,7 +51,7 @@ class Health extends StatelessWidget {
             final list = store.records.where((r) => r['pet'] == p.id).toList().reversed.toList();
             return ListView(padding: const EdgeInsets.all(16), children: [
               const Tx('Entered by you, not verified by a vet. Reminders show here only; the phone will not notify you.'),
-              if (list.isEmpty) const Padding(padding: EdgeInsets.all(24), child: Tx('No records yet.')),
+              if (list.isEmpty) const EmptyArt('No records yet.', art: 'onboard_1'),
               for (final r in list)
                 Card(
                   child: ListTile(

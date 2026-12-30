@@ -22,7 +22,12 @@ ThemeData theme(Brightness b) {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await store.load();
-  await startCloud();
+  try {
+    await startCloud();
+  } catch (e) {
+    runApp(MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('Firebase is not set up. See README.md.\n$e'))))));
+    return;
+  }
   runApp(ListenableBuilder(
     listenable: store,
     builder: (_, __) => MaterialApp(
@@ -60,6 +65,7 @@ class _SplashState extends State<Splash> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Image.asset('assets/images/logo.png', width: 180),
             const SizedBox(height: 16),
+            const CircularProgressIndicator(),
             Text('PawHaven', style: GoogleFonts.dmSerifDisplay(fontSize: 40, color: forest)),
           ]),
         ),

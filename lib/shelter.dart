@@ -1,3 +1,4 @@
+import 'ui.dart';
 import 'lang.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -26,7 +27,7 @@ class Shelter extends StatelessWidget {
                     title: Text(p.name),
                     subtitle: Text(store.available(p) ? 'Available' : 'Unavailable'),
                     onTap: () => open(context, PetForm(pet: p)),
-                    trailing: Switch(value: !store.hidden.contains(p.id), onChanged: (_) => store.toggleHidden(p.id)),
+                    trailing: Switch(value: !store.hidden.contains(p.id), onChanged: (_) async { if (await confirm(context, 'Change whether this pet is listed?')) store.toggleHidden(p.id); }),
                   ),
               ]),
               const CloudThreads(),

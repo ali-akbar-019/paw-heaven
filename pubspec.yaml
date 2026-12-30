@@ -1,0 +1,24 @@
+name: pawhaven
+description: Pet adoption app.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.5.0
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: any
+  google_fonts: any
+  image_picker: any
+  firebase_core: any
+  firebase_auth: any
+  cloud_firestore: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: any
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/

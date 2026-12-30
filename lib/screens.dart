@@ -1,3 +1,4 @@
+import 'ui.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'dart:convert';
@@ -96,7 +97,7 @@ class _ShellState extends State<Shell> {
                 PetTile(p),
                 Row(children: [
                   Expanded(child: Text('${store.statusOf(p.id)}${store.visits[p.id] == null ? '' : ' · Visit ${store.visits[p.id]}'}')),
-                  if (!store.closed(p.id)) TextButton(onPressed: () => store.withdraw(p.id), child: const Tx('Withdraw')),
+                  if (!store.closed(p.id)) TextButton(onPressed: () async { if (await confirm(context, 'Withdraw this application?')) store.withdraw(p.id); }, child: const Tx('Withdraw')),
                 ]),
               ],
             ]),
@@ -199,7 +200,7 @@ class _ApplyState extends State<Apply> {
           CheckboxListTile(value: agreed, onChanged: (v) => setState(() => agreed = v!), title: const Tx('I accept the responsibility of long-term care')),
           FilledButton(
               onPressed: agreed && reason.text.trim().isNotEmpty
-                  ? () { store.apply(widget.p.id, '$home · $experience\n${reason.text.trim()}'); Navigator.pop(context); }
+                  ? () { store.apply(widget.p.id, '$home · $experience\n${reason.text.trim()}'); toast(context, 'Application saved'); Navigator.pop(context); }
                   : null,
               child: const Tx('Save application')),
         ]),
@@ -233,11 +234,12 @@ class _QuizState extends State<Quiz> {
 }
 
 class EmptyArt extends StatelessWidget {
-  const EmptyArt(this.message, {super.key});
+  const EmptyArt(this.message, {super.key, this.art = 'empty'});
+  final String art;
   final String message;
   @override
   Widget build(BuildContext context) => Column(children: [
-        Image.asset('assets/images/empty.png', height: 220),
+        Image.asset('assets/images/$art.png', height: 220),
         Text(message, textAlign: TextAlign.center),
       ]);
 }

@@ -1,3 +1,5 @@
+import 'screens.dart';
+import 'ui.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'lang.dart';
@@ -27,9 +29,9 @@ class Notifications extends StatelessWidget {
         body: ListenableBuilder(
           listenable: store,
           builder: (context, _) => ListView(padding: const EdgeInsets.all(16), children: [
-            if (store.notices.isEmpty) const Tx('Nothing new.'),
+            if (store.notices.isEmpty) const EmptyArt('Nothing new.', art: 'empty'),
             for (final n in store.notices.reversed) Card(child: ListTile(leading: const Icon(Icons.notifications_outlined), title: Text(n))),
-            if (store.notices.isNotEmpty) TextButton(onPressed: store.clearNotices, child: const Tx('Clear all')),
+            if (store.notices.isNotEmpty) TextButton(onPressed: () async { if (await confirm(context, 'Clear all notifications?')) store.clearNotices(); }, child: const Tx('Clear all')),
           ]),
         ),
       );

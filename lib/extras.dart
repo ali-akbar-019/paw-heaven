@@ -6,6 +6,11 @@ import 'filters.dart';
 import 'main.dart';
 import 'screens.dart';
 
+String _icon(String id) {
+  final kind = store.pets.where((p) => p.id == id).map((p) => p.species.toLowerCase()).firstOrNull;
+  return const ['cat', 'rabbit', 'bird'].contains(kind) ? kind! : 'dog';
+}
+
 class PetAvatar extends StatelessWidget {
   const PetAvatar(this.id, {super.key});
   final String id;
@@ -15,8 +20,9 @@ class PetAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: 26,
       backgroundColor: sand,
-      backgroundImage: photo == null ? null : MemoryImage(base64Decode(photo)),
-      child: photo == null ? const Icon(Icons.pets, color: forest) : null,
+      backgroundImage: photo != null
+          ? MemoryImage(base64Decode(photo))
+          : AssetImage('assets/icons/${_icon(id)}.png') as ImageProvider,
     );
   }
 }
