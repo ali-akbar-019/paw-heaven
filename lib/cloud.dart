@@ -5,6 +5,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'cloud_share.dart';
+import 'cloud_user.dart';
 import 'firebase_options.dart';
 
 FirebaseFirestore get _db => FirebaseFirestore.instance;
@@ -23,6 +24,7 @@ Future<void> startCloud() async {
     if (uid != null) _apps.doc('${uid}_$id').delete();
   };
   sharePets();
+  shareUserData();
   store.onSend = (id, text) {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid != null) postMessage(uid, id, 'a', text);
@@ -66,6 +68,7 @@ Future<void> cloudDelete() async {
   for (final d in (await chatDocs.where('uid', isEqualTo: u.uid).get()).docs) {
     await d.reference.delete();
   }
+  await _db.collection('users').doc(u.uid).delete();
   await u.delete();
 }
 

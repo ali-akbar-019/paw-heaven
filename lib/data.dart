@@ -71,10 +71,10 @@ class Store extends ChangeNotifier {
   final stories = <Map<String, String>>[
     {'Title': 'Momo finds a window (demo)', 'Your story': 'A sample story about a shy cat settling into a new home.'},
   ];
-  void addShelter(Map<String, String> m) { shelters.add({...m, 'state': 'Pending verification'}); _commit(); }
-  void toggleVerified(Map<String, String> m) { m['state'] = m['state'] == 'Verified' ? 'Pending verification' : 'Verified'; _commit(); }
-  void addStory(Map<String, String> m) { stories.add(Map.of(m)); _commit(); }
-  void removeReport(Map<String, String> r) { reports.remove(r); _commit(); }
+  void addShelter(Map<String, String> m) { final x = {...m, 'state': 'Pending verification'}; shelters.add(x); _commit(); _share('shelters', x, x['Name']!.replaceAll('/', '-')); }
+  void toggleVerified(Map<String, String> m) { m['state'] = m['state'] == 'Verified' ? 'Pending verification' : 'Verified'; _commit(); _share('shelters', m, m['Name']!.replaceAll('/', '-')); }
+  void addStory(Map<String, String> m) { final x = {...m, 'id': _newId()}; stories.add(x); _commit(); _share('stories', x); }
+  void removeReport(Map<String, String> r) { reports.remove(r); _commit(); if (r['id'] != null) onRemove?.call('reports', r['id']!); }
   void _restore(String key, List<Map<String, String>> list) {
     final raw = _prefs.getString(key);
     if (raw != null) {
@@ -106,8 +106,8 @@ class Store extends ChangeNotifier {
     _commit();
     onSend?.call(id, m.substring(2));
   }
-  void addReport(Map<String, String> r) { reports.add(r); _commit(); }
-  void closeReport(Map<String, String> r) { r['closed'] = 'yes'; _commit(); }
+  void addReport(Map<String, String> r) { final m = {...r, 'id': _newId()}; reports.add(m); _commit(); _share('reports', m); }
+  void closeReport(Map<String, String> r) { r['closed'] = 'yes'; _commit(); _share('reports', r); }
   void toggleInterest(String id) { if (!interests.remove(id)) interests.add(id); decisions.remove(id); _commit(); }
   final records = <Map<String, String>>[];
   void addRecord(Map<String, String> r) { records.add(r); _commit(); }
@@ -142,6 +142,28 @@ class Store extends ChangeNotifier {
   void Function(String id, String reason)? onApply;
   void Function(String id)? onWithdraw, onPetChanged;
   void Function(String id, String text)? onSend;
+  VoidCallback? onCommit;
+  void Function(String name, String id, Map<String, String> data)? onShare;
+  void Function(String name, String id)? onRemove;
+  String _newId() => DateTime.now().microsecondsSinceEpoch.toString();
+  void _share(String name, Map<String, String> m, [String? id]) {
+    final key = id ?? m['id'];
+    if (key != null) onShare?.call(name, key, m);
+  }
+  void restorePrivate(Map<String, dynamic> j) {
+    saved.addAll(List<String>.from(j['saved'] ?? []));
+    records..clear()..addAll([for (final r in j['records'] ?? []) Map<String, String>.from(r)]);
+    if (j['answers'] != null) answers = Answers.fromJson(Map<String, dynamic>.from(j['answers']));
+    _commit();
+  }
+  void syncShared(String name, List<Map<String, String>> docs) {
+    final list = name == 'reports' ? reports : name == 'stories' ? stories : shelters;
+    final key = name == 'shelters' ? 'Name' : 'id';
+    final incoming = {for (final m in docs) m[key]};
+    list.removeWhere((m) => m[key] != null && (name == 'reports' ? m['id'] != null : incoming.contains(m[key])));
+    list.addAll(docs);
+    _commit();
+  }
   void syncPets(List<Map<String, dynamic>> docs) {
     for (final j in docs) {
       final p = Pet.fromJson(j);
@@ -241,6 +263,7 @@ class Store extends ChangeNotifier {
     }
     _prefs.setBool('signedIn', user != null);
     notifyListeners();
+    onCommit?.call();
   }
 
   void signIn(Map<String, String> u) {

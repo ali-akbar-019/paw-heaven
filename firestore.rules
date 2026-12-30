@@ -9,6 +9,24 @@ service cloud.firestore {
         || (a == 'Shortlisted' && b == 'Approved') || (a == 'Approved' && b == 'Completed')
         || (b == 'Rejected' && a != 'Completed' && a != 'Rejected');
     }
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /reports/{id} {
+      allow read, create: if request.auth != null;
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['closed']);
+      allow delete: if staff();
+    }
+    match /stories/{id} {
+      allow read, create: if request.auth != null;
+      allow update, delete: if staff();
+    }
+    match /shelters/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.state == 'Pending verification';
+      allow update, delete: if staff();
+    }
     match /pets/{id} {
       allow read: if true;
       allow write: if staff();
